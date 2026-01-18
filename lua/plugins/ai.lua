@@ -13,7 +13,7 @@ return {
 					assistant = { text = "󰚩 : ", hl = "Added" },
 				},
 				url = "http://localhost:11434/api/chat",
-				model = "qwen2.5-coder:1.5b",
+				model = "qwen2.5-coder:3b",    -- qwen2.5-coder:1.5b; qwen2.5-coder:3b
 				api_type = "ollama",
 				-- lsp = {
 				-- 	python = { methods = { "definition" } },
