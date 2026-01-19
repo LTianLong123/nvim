@@ -31,9 +31,15 @@ return {
 			{
 				"<leader>ae",
 				mode = "v",
-				"<cmd>LLMSelectedTextHandler 请解释下面这段代码<CR>",
+				"<cmd>LLMSelectedTextHandler 解释下面这段代码<CR>",
 				desc = "[LLM] Explain Visual Codes",
 			},
+            {
+                "<leader>af",
+                mode = "v",
+                "<cmd>LLMSelectedTextHandler 分析这段代码中可能的错误并提出解决方案<cr>",
+                desc = "[LLM] Fix Bugs in Visual Codes"
+            },
 			{
 				"<leader>at",
 				mode = "v",
