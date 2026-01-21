@@ -8,8 +8,18 @@ return {
 		-- your configuration comes here
 		-- or leave it empty to use the default settings
 		-- refer to the configuration section below
-		animate = { enabled = true },
-		bigfile = { enabled = true },
+		animate = {
+			enabled = true,
+			duration = 20, -- ms per step
+			easing = "linear",
+			fps = 120, -- frames per second. Global setting for all animations
+		},
+		bigfile = {
+			enabled = true,
+			notify = true, -- show notification when big file detected
+			size = 1.5 * 1024 * 1024, -- 1.5MB
+			line_length = 1000, -- average line length (useful for minified files)
+		},
 		bufdelete = { enabled = true },
 		colorschemes = {
 			enabled = true,
@@ -18,6 +28,15 @@ return {
 		dashboard = {
 			width = 64,
 			pane_gap = 4,
+			preset = {
+				header = [[
+███╗   ██╗ ███████╗  ██████╗  ██╗   ██╗ ██╗ ███╗   ███╗
+████╗  ██║ ██╔════╝ ██╔═══██╗ ██║   ██║ ██║ ████╗ ████║
+██╔██╗ ██║ █████╗   ██║   ██║ ██║   ██║ ██║ ██╔████╔██║
+██║╚██╗██║ ██╔══╝   ██║   ██║ ╚██╗ ██╔╝ ██║ ██║╚██╔╝██║
+██║ ╚████║ ███████╗ ╚██████╔╝  ╚████╔╝  ██║ ██║ ╚═╝ ██║
+╚═╝  ╚═══╝ ╚══════╝  ╚═════╝    ╚═══╝   ╚═╝ ╚═╝     ╚═╝]],
+			},
 			sections = {
 				{ section = "header" },
 				-- { section = "keys", gap = 1, padding = 2 },
@@ -108,10 +127,123 @@ return {
 			},
 		},
 		debug = { enabled = true },
-		explorer = { enabled = false },
+		dim = {
+			enabled = true,
+			scope = {
+				min_size = 5,
+				max_size = 20,
+				siblings = true,
+			},
+			-- animate scopes. Enabled by default for Neovim >= 0.10
+			-- Works on older versions but has to trigger redraws during animation.
+			animate = {
+				enabled = vim.fn.has("nvim-0.10") == 1,
+				easing = "outQuad",
+				duration = {
+					step = 20, -- ms per step
+					total = 300, -- maximum duration
+				},
+			},
+			-- what buffers to dim
+			filter = function(buf)
+				return vim.g.snacks_dim ~= false and vim.b[buf].snacks_dim ~= false and vim.bo[buf].buftype == ""
+			end,
+		},
+		explorer = {
+			enabled = false,
+			replace_netrw = true, -- Replace netrw with the snacks explorer
+			trash = true, -- Use the system trash when deleting files
+		},
+		gh = {
+			--- Keymaps for GitHub buffers
+			keys = {
+				select = { "<cr>", "gh_actions", desc = "Select Action" },
+				edit = { "i", "gh_edit", desc = "Edit" },
+				comment = { "a", "gh_comment", desc = "Add Comment" },
+				close = { "c", "gh_close", desc = "Close" },
+				reopen = { "o", "gh_reopen", desc = "Reopen" },
+			},
+			wo = {
+				breakindent = true,
+				wrap = true,
+				showbreak = "",
+				linebreak = true,
+				number = false,
+				relativenumber = false,
+				foldexpr = "v:lua.vim.treesitter.foldexpr()",
+				foldmethod = "expr",
+				concealcursor = "n",
+				conceallevel = 2,
+				list = false,
+				-- winhighlight = require("snacks").util.winhl({
+				-- 	Normal = "SnacksGhNormal",
+				-- 	NormalFloat = "SnacksGhNormalFloat",
+				-- 	FloatBorder = "SnacksGhBorder",
+				-- 	FloatTitle = "SnacksGhTitle",
+				-- 	FloatFooter = "SnacksGhFooter",
+				-- }),
+			},
+			bo = {},
+			diff = {
+				min = 4, -- minimum number of lines changed to show diff
+				wrap = 80, -- wrap diff lines at this length
+			},
+			scratch = {
+				height = 15, -- height of scratch window
+			},
+			icons = {
+				logo = " ",
+				user = " ",
+				checkmark = " ",
+				crossmark = " ",
+				block = "■",
+				file = " ",
+				checks = {
+					pending = " ",
+					success = " ",
+					failure = "",
+					skipped = " ",
+				},
+				issue = {
+					open = " ",
+					completed = " ",
+					other = " ",
+				},
+				pr = {
+					open = " ",
+					closed = " ",
+					merged = " ",
+					draft = " ",
+					other = " ",
+				},
+				review = {
+					approved = " ",
+					changes_requested = " ",
+					commented = " ",
+					dismissed = " ",
+					pending = " ",
+				},
+				merge_status = {
+					clean = " ",
+					dirty = " ",
+					blocked = " ",
+					unstable = " ",
+				},
+				reactions = {
+					thumbs_up = "👍",
+					thumbs_down = "👎",
+					eyes = "👀",
+					confused = "😕",
+					heart = "❤️",
+					hooray = "🎉",
+					laugh = "😄",
+					rocket = "🚀",
+				},
+			},
+		},
 		git = { enabled = true },
 		gitbrowse = { enabled = true },
-		indent = { enabled = false },
+		indent = { enabled = true },
 		image = { enabled = true },
 		input = { enabled = true },
 		layout = { enabled = true },
@@ -174,10 +306,102 @@ return {
 		},
 		scratch = { enabled = true },
 		scroll = { enabled = true },
-		statuscolumn = { enabled = true },
+		statuscolumn = {
+			enabled = true,
+			left = { "mark", "sign" }, -- priority of signs on the left (high to low)
+			right = { "fold", "git" }, -- priority of signs on the right (high to low)
+			folds = {
+				open = false, -- show open fold icons
+				git_hl = false, -- use Git Signs hl for fold icons
+			},
+			git = {
+				-- patterns to match Git signs
+				patterns = { "GitSign", "MiniDiffSign" },
+			},
+			refresh = 50, --ms
+		},
 		styles = {
+			blame_line = {
+				width = 0.6,
+				height = 0.6,
+				border = true,
+				title = " Git Blame ",
+				title_pos = "center",
+				ft = "git",
+			},
+			dashboard = {
+				zindex = 10,
+				height = 0,
+				width = 0,
+				bo = {
+					bufhidden = "wipe",
+					buftype = "nofile",
+					buflisted = false,
+					filetype = "snacks_dashboard",
+					swapfile = false,
+					undofile = false,
+				},
+				wo = {
+					colorcolumn = "",
+					cursorcolumn = false,
+					cursorline = false,
+					foldmethod = "manual",
+					list = false,
+					number = false,
+					relativenumber = false,
+					sidescrolloff = 0,
+					signcolumn = "no",
+					spell = false,
+					statuscolumn = "",
+					statusline = "",
+					winbar = "",
+					winhighlight = "Normal:SnacksDashboardNormal,NormalFloat:SnacksDashboardNormal",
+					wrap = false,
+				},
+			},
+			float = {
+				position = "float",
+				backdrop = 60,
+				height = 0.9,
+				width = 0.9,
+				zindex = 50,
+			},
+			help = {
+				position = "float",
+				backdrop = false,
+				border = "top",
+				row = -1,
+				width = 0,
+				height = 0.3,
+			},
+			minimal = {
+				wo = {
+					cursorcolumn = false,
+					cursorline = false,
+					cursorlineopt = "both",
+					colorcolumn = "",
+					fillchars = "eob: ,lastline:…",
+					foldcolumn = "0",
+					list = false,
+					listchars = "extends:…,tab:  ",
+					number = false,
+					relativenumber = false,
+					signcolumn = "no",
+					spell = false,
+					winbar = "",
+					statuscolumn = "",
+					wrap = false,
+					sidescrolloff = 0,
+				},
+			},
+			split = {
+				position = "bottom",
+				height = 0.4,
+				width = 0.4,
+			},
 			terminal = {
 				--terminal = "/usr/bin/bash", -- 默认终端为 pwsh
+				stack = true,
 				relative = "editor",
 				border = "rounded",
 				position = "bottom", -- float
@@ -186,19 +410,127 @@ return {
 				width = 1, -- 0.9
 				zindex = 50,
 			},
+			zen = {
+				enter = true,
+				fixbuf = false,
+				minimal = false,
+				width = 120,
+				height = 0,
+				backdrop = { transparent = true, blend = 40 },
+				keys = { q = false },
+				zindex = 40,
+				wo = {
+					winhighlight = "NormalFloat:Normal",
+				},
+				w = {
+					snacks_main = true,
+				},
+			},
+			zoom_indicator = {
+				text = "▍ zoom  󰊓  ",
+				minimal = true,
+				enter = false,
+				focusable = false,
+				height = 1,
+				row = 0,
+				col = -1,
+				backdrop = false,
+			},
 		},
 		terminal = {
 			enabled = true,
 			--nil,
 			--{ cmd = "/usr/bin/bash" },
+			win = { style = "terminal" },
 		},
-		toggle = { enabled = true },
-		win = { enabled = true },
-		words = { enabled = true },
+		toggle = {
+			enabled = true,
+			map = vim.keymap.set, -- keymap.set function to use
+			which_key = true, -- integrate with which-key to show enabled/disabled icons and colors
+			notify = true, -- show a notification when toggling
+			-- icons for enabled/disabled states
+			icon = {
+				enabled = " ",
+				disabled = " ",
+			},
+			-- colors for enabled/disabled states
+			color = {
+				enabled = "green",
+				disabled = "yellow",
+			},
+			wk_desc = {
+				enabled = "Disable ",
+				disabled = "Enable ",
+			},
+		},
+		win = {
+			enabled = true,
+			show = true,
+			fixbuf = true,
+			relative = "editor",
+			position = "float",
+			minimal = true,
+			wo = {
+				winhighlight = "Normal:SnacksNormal,NormalNC:SnacksNormalNC,WinBar:SnacksWinBar,WinBarNC:SnacksWinBarNC,FloatTitle:SnacksTitle,FloatFooter:SnacksFooter,WinSeparator:SnacksWinSeparator",
+			},
+			bo = {},
+			title_pos = "center",
+			keys = {
+				q = "close",
+			},
+			footer_pos = "center",
+			footer_keys = false,
+		},
+		words = {
+			enabled = true,
+			debounce = 200, -- time in ms to wait before updating
+			notify_jump = false, -- show a notification when jumping
+			notify_end = true, -- show a notification when reaching the end
+			foldopen = true, -- open folds after jumping
+			jumplist = true, -- set jump point before jumping
+			modes = { "n", "i", "c" }, -- modes to show references
+			filter = function(buf) -- what buffers to enable `snacks.words`
+				return vim.g.snacks_words ~= false and vim.b[buf].snacks_words ~= false
+			end,
+		},
+		zen = {
+			enabled = true,
+			-- You can add any `Snacks.toggle` id here.
+			-- Toggle state is restored when the window is closed.
+			-- Toggle config options are NOT merged.
+			---@type table<string, boolean>
+			toggles = {
+				dim = true,
+				git_signs = false,
+				mini_diff_signs = false,
+				-- diagnostics = false,
+				-- inlay_hints = false,
+			},
+			center = true, -- center the window
+			show = {
+				statusline = false, -- can only be shown when using the global statusline
+				tabline = false,
+			},
+			win = { style = "zen" },
+			--- Callback when the window is opened.
+			--on_open = function(win) end,
+			--- Callback when the window is closed.
+			--on_close = function(win) end,
+			--- Options for the `Snacks.zen.zoom()`
+			zoom = {
+				toggles = {},
+				center = false,
+				show = { statusline = true, tabline = true },
+				win = {
+					backdrop = false,
+					width = 0, -- full width
+				},
+			},
+		},
 	},
 	keys = {
 		{
-			"<A-d>",
+			"<leader>bD",
 			function()
 				require("snacks").bufdelete()
 			end,
@@ -218,13 +550,6 @@ return {
 			end,
 			desc = "[Snacks] Git browse",
 		},
-		-- {
-		-- 	"<leader>lg",
-		-- 	function()
-		-- 		require("snacks").lazygit()
-		-- 	end,
-		-- 	desc = "[Snacks] Lazygit",
-		-- },
 		-- notifications
 		{
 			"<leader>sn",
@@ -357,5 +682,37 @@ return {
 			desc = "[Snacks] Toggle terminal",
 			mode = { "n", "t" },
 		},
+		-- zen mode
+		{
+			"<leader>zm",
+			function()
+				require("snacks").zen()
+			end,
+			desc = "[Snacks] Zen Mode",
+			mode = { "n" },
+		},
+		-- dim
+		{
+			"<leader>dm",
+			function()
+				require("snacks").dim.enable()
+			end,
+			desc = "[Snacks] Dim Mode",
+		},
+		{
+			"<leader>dM",
+			function()
+				require("snacks").dim.disable()
+			end,
+			desc = "[Snacks] Dim Mode Close",
+		},
+        -- gh
+        -- {
+        --     "<leader>gh",
+        --     function ()
+        --         require("snacks").picker.gh_issue()
+        --     end,
+        --     desc = "[Snacks] GitHub Cli"
+        -- },
 	},
 }
