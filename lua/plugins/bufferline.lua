@@ -1,6 +1,6 @@
 return {
 	"akinsho/bufferline.nvim",
-    event = "BufReadPost",
+	event = { "BufReadPost", "BufNewFile" },
 	dependencies = {
 		"nvim-tree/nvim-web-devicons",
 		"lewis6991/gitsigns.nvim",
@@ -16,8 +16,8 @@ return {
 			--left_mouse_command = "buffer %d", -- can be a string | function, | false see "Mouse actions"
 			--middle_mouse_command = nil, -- can be a string | function, | false see "Mouse actions"
 			--indicator = {
-				--icon = "▎", -- this should be omitted if indicator style is not 'icon'
-				--style = "icon",  -- underline,icon
+			--icon = "▎", -- this should be omitted if indicator style is not 'icon'
+			--style = "icon",  -- underline,icon
 			--},
 			--buffer_close_icon = "󰅖",
 			--modified_icon = "● ",
@@ -52,7 +52,7 @@ return {
 					filetype = "NvimTree",
 					text = "File Explorer",
 					highlight = "Directory",
-					text_align = "left",  -- center|right
+					text_align = "left", -- center|right
 					separator = false,
 				},
 			},

@@ -2,7 +2,7 @@
 return {
 	"nvim-lualine/lualine.nvim",
 	dependencies = { "nvim-tree/nvim-web-devicons" },
-	event = "BufReadPost",
+	event = { "BufReadPost", "BufNewFile" },
 	opts = function()
 		-- 根据环境动态设置主题
 		-- neivide: github_dark_default; duskfox
@@ -15,9 +15,9 @@ return {
 			},
 			extensions = { "nvim-tree" },
 			sections = {
-                lualine_a = {
-                    "mode",
-                },
+				lualine_a = {
+					"mode",
+				},
 				lualine_b = { "branch", "diff", "diagnostics" },
 				lualine_c = { "filename" },
 				lualine_x = {
@@ -42,5 +42,3 @@ return {
 		require("lualine").setup(opts)
 	end,
 }
-
-
