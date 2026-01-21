@@ -1,3 +1,4 @@
+-- tokyonight颜色主题
 local spec = {
 	"folke/tokyonight.nvim",
 	opts = {

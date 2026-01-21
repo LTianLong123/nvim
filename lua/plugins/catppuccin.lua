@@ -1,3 +1,4 @@
+-- catppuccin颜色主题
 return {
 	"catppuccin/nvim",
 	name = "catppuccin",

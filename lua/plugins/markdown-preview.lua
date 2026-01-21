@@ -1,3 +1,4 @@
+-- markdown文件预览
 return {
 	--install with yarn or npm
 	"iamcco/markdown-preview.nvim",

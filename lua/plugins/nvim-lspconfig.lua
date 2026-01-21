@@ -1,4 +1,5 @@
 -- nvim/lua/plugins/lsp.lua
+-- lsp启动
 return {
     {
         "neovim/nvim-lspconfig",

@@ -1,3 +1,4 @@
+-- 搜索器
 return {
     "nvim-telescope/telescope.nvim",
     dependencies = {

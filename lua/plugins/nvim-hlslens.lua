@@ -1,3 +1,4 @@
+-- 高亮显示搜索文本
 return {
     "kevinhwang91/nvim-hlslens",
     event = "BufReadPost",

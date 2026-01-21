@@ -1,3 +1,4 @@
+-- markdown文本显示美化
 return {
 	"MeanderingProgrammer/render-markdown.nvim",
     event = "BufReadPost",

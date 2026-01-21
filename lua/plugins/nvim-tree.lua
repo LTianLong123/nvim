@@ -1,3 +1,4 @@
+-- 显示文件树
 return {
     "nvim-tree/nvim-tree.lua",
     --event = "VeryLazy",

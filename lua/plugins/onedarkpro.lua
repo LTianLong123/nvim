@@ -1,3 +1,4 @@
+-- oneark颜色主题
 -- Lazy
 return {
     "olimorris/onedarkpro.nvim",

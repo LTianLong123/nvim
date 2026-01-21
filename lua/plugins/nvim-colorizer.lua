@@ -1,3 +1,4 @@
+-- 显示色彩字符串
 return {
     "norcalli/nvim-colorizer.lua",
     event = "BufReadPost",

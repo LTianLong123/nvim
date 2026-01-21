@@ -1,3 +1,4 @@
+-- 代码识别与高亮
 return {
 	"nvim-treesitter/nvim-treesitter",
 	event = { "BufReadPost", "BufNewFile" },

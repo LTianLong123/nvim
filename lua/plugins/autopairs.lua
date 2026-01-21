@@ -1,3 +1,4 @@
+-- 自动补全字符
 return {
 	"windwp/nvim-autopairs",
 	event = "InsertEnter",

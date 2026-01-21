@@ -1,3 +1,4 @@
+-- onenord颜色主题
 return {
 	"rmehri01/onenord.nvim",
     lazy = true,

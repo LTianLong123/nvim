@@ -1,3 +1,4 @@
+-- 浮动窗口显示文件列表
 return {
     'echasnovski/mini.files',
     version = '*',

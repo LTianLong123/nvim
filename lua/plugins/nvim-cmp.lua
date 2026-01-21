@@ -1,4 +1,5 @@
 -- nvim/lua/plugins/cmp.lua
+-- cmp代码补全
 return {
 	-- nvim-cmp 主插件
 	"hrsh7th/nvim-cmp",

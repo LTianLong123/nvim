@@ -1,4 +1,5 @@
 -- nvim/lua/core/floaterm.lua
+-- 浮动终端和缓冲区
 
 --vim.keymap.set("t", "<Esc><Esc>", "<c-\\><c-n>")
 

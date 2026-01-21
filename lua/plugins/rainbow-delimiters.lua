@@ -1,3 +1,4 @@
+-- 彩虹括号
 return {
 	"HiPhish/rainbow-delimiters.nvim",
 	event = "BufReadPost",

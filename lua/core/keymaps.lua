@@ -1,3 +1,4 @@
+-- 全局快捷键
 -- A      shift+a
 -- <A-a>  alt+a
 -- <CR>   enter

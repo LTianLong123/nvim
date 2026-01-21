@@ -1,3 +1,4 @@
+-- lsp管理
 -- new settings:nvim0.11+
 -- require("lspconfig") ==> vim.lsp.config()
 return {

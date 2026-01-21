@@ -1,3 +1,4 @@
+-- 代码层级显示
 return {
     -- 侧边大纲
 	"hedyhli/outline.nvim",

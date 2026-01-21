@@ -1,3 +1,4 @@
+-- nightfox颜色主题
 return {
 	"EdenEast/nightfox.nvim",
 	lazy = true,

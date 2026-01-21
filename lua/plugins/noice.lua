@@ -1,3 +1,4 @@
+-- 浮动消息框
 return {
     "folke/noice.nvim",
     event = "VeryLazy",

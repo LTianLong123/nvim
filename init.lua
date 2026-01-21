@@ -1,4 +1,4 @@
--- ~/.config/nvim/init.lua  （最顶部）
+-- ~/.config/nvim/init.lua
 ------ 引用文件 ------
 --- core文件
 require("core.options")

@@ -1,3 +1,4 @@
+-- 自动化指令
 -- Autocmd
 -- terminal for python
 vim.api.nvim_create_autocmd({"TermOpen", "WinEnter"}, {

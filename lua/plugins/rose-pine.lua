@@ -1,3 +1,4 @@
+-- rose-pine颜色主题
 -- lua/plugins/rose-pine.lua
 return {
     "rose-pine/neovim",

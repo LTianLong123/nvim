@@ -1,3 +1,4 @@
+-- git标注
 return {
     "lewis6991/gitsigns.nvim",
     event = "BufReadPost",

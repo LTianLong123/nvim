@@ -1,4 +1,5 @@
 -- nvim/lua/plugins/plug-setup.lua
+-- lazy.nvim插件管理
 local lazypath = vim.fn.stdpath("data") .. "/lazy/lazy.nvim"
 
 if not vim.uv.fs_stat(lazypath) then

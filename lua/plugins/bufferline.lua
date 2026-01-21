@@ -1,3 +1,4 @@
+-- 标签页
 return {
 	"akinsho/bufferline.nvim",
 	event = { "BufReadPost", "BufNewFile" },

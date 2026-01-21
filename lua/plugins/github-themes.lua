@@ -1,3 +1,4 @@
+-- github颜色主题
 return {
     'projekt0n/github-nvim-theme',
     name = 'github-theme',
