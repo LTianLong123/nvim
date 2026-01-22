@@ -24,7 +24,8 @@ return {
             }
         },
         view = {
-            width = 38,
+            side = "left",
+            width = 40,
         },
     },
 }
