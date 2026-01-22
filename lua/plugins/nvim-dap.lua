@@ -359,9 +359,9 @@ return {
 			"rcarriga/nvim-dap-ui",
 		},
 		keys = {
-			{ "<leader>db", ft = "python" },
-			{ "<leader>ds", ft = "python" },
-			{ "<leader>du", ft = "python" },
+			{ "<leader>db", ft = "python", desc = "[Dap] Add Breakpoint" },
+			{ "<leader>ds", ft = "python", desc = "[Dap] Start Debug" },
+			{ "<leader>du", ft = "python", desc = "[Dap] Toggle UI" },
 		},
 		config = function()
 			local path = "~/.local/share/nvim/mason/packages/debugpy/venv/bin/python"
