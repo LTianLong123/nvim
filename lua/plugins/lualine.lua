@@ -27,13 +27,15 @@ return {
 				lualine_y = {
 					"fileformat",
 					"filetype", -- 文件类型
-					"%L:%l:%c",
+					--"%L:%l:%c",
 					"progress",
 				},
 				lualine_z = {
-					function()
-						return os.date(" %H:%M")
-					end,
+                    -- 自定义时间
+					-- function()
+					-- 	return os.date(" %H:%M")
+					-- end,
+                    "%L:%l:%c",
 				},
 			},
 		}
