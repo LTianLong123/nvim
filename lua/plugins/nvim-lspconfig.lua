@@ -11,7 +11,7 @@ return {
         --     })
         --     -- 其他 LSP 配置...
         -- end,
-        lazy = true,
+        --lazy = true,
         event = "VeryLazy"
     },
 }

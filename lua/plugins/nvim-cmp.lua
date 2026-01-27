@@ -14,7 +14,8 @@ return {
 		--'nvim-tree/nvim-web-devicons',  -- 图标
 		"onsails/lspkind.nvim", -- 图标补全
 	},
-    event = "VeryLazy",
+	--event = "VeryLazy",
+    --event = "InsertEnter",
 	opts = {},
 	config = function()
 		local cmp_status_ok, cmp = pcall(require, "cmp")
@@ -34,8 +35,8 @@ return {
 
 		require("luasnip.loaders.from_vscode").lazy_load({ paths = "~/.config/nvim/snippets" })
 		--require("luasnip.loaders.from_vscode").lazy_load()
-        --require("luasnip.loaders.from_snipmate").lazy_load({ paths = "~/.config/nvim/snippets" })
-        -- require("luasnip.loaders.from_lua").lazy_load({ paths = "~/.config/nvim/snippets" })
+		--require("luasnip.loaders.from_snipmate").lazy_load({ paths = "~/.config/nvim/snippets" })
+		-- require("luasnip.loaders.from_lua").lazy_load({ paths = "~/.config/nvim/snippets" })
 
 		-- 下面会用到这个函数
 		local check_backspace = function()
@@ -150,6 +151,13 @@ return {
 				{ name = "cmdline" }, -- 命令行历史
 				{ name = "nvim_lsp" }, -- 可选：LSP 补全（如 Git 命令）
 			}),
+		})
+		-- 关联vim-dadbod
+		cmp.setup.filetype({ "sql" }, {
+			sources = {
+				{ name = "vim-dadbod-completion" },
+				{ name = "buffer" },
+			},
 		})
 	end,
 }

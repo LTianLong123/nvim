@@ -1,7 +1,7 @@
 -- 标签页
 return {
 	"akinsho/bufferline.nvim",
-	event = { "BufReadPost", "BufNewFile" },
+	--event = { "BufReadPost", "BufNewFile" },
 	dependencies = {
 		"nvim-tree/nvim-web-devicons",
 		"lewis6991/gitsigns.nvim",
