@@ -14,8 +14,7 @@ return {
 		--'nvim-tree/nvim-web-devicons',  -- 图标
 		"onsails/lspkind.nvim", -- 图标补全
 	},
-	--event = "VeryLazy",
-    --event = "InsertEnter",
+	event = "BufReadPost",
 	opts = {},
 	config = function()
 		local cmp_status_ok, cmp = pcall(require, "cmp")

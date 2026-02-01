@@ -1,14 +1,14 @@
 -- 自动化指令
 -- Autocmd
 -- terminal for python
-vim.api.nvim_create_autocmd({"TermOpen", "WinEnter"}, {
-    callback = function()
-        if vim.opt.buftype:get() == "terminal" then
-            vim.cmd("set nonu")
-            vim.cmd("set norelativenumber")
-            vim.cmd("startinsert")
-        end
-    end,
+vim.api.nvim_create_autocmd({ "TermOpen", "WinEnter" }, {
+	callback = function()
+		if vim.opt.buftype:get() == "terminal" then
+			vim.cmd("set nonu")
+			vim.cmd("set norelativenumber")
+			vim.cmd("startinsert")
+		end
+	end,
 })
 -- vim.api.nvim_create_autocmd('BufWinEnter', {
 --     group = 'IrreplaceableWindows',

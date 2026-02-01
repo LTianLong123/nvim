@@ -11,6 +11,11 @@ vim.lsp.config("vue_ls", {
     capabilities = capabilities,
 })
 
+vim.lsp.config("lua-language-server", {
+    capabilities = capabilities,
+    filetype = "lua"
+})
+
 --vim.lsp.enable("clangd_cmp_nvim_lsp")
 
 -- local lspconfig_status, lspconfig = pcall(require, "lspconfig")

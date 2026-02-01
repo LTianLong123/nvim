@@ -4,7 +4,7 @@ return {
     dependencies = {
         "nvim-lua/plenary.nvim",
     },
-    event = "BufReadPost",
+    event = "VeryLazy",
     --event = "InsertEnter",
     config = function()
         -- 在 config 函数内添加：

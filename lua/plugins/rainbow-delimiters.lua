@@ -1,8 +1,7 @@
 -- 彩虹括号
 return {
 	"HiPhish/rainbow-delimiters.nvim",
-	event = "BufReadPost",
-	lazy = false,
+	event = "VeryLazy",
 	submodules = false, --false
 	--main = "rainbow-delimiters.setup",
 	opts = {},

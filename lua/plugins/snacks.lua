@@ -3,11 +3,7 @@ return {
 	"folke/snacks.nvim",
 	priority = 1000,
 	lazy = false,
-	---type snacks.Config
 	opts = {
-		-- your configuration comes here
-		-- or leave it empty to use the default settings
-		-- refer to the configuration section below
 		animate = {
 			enabled = true,
 			duration = 20, -- ms per step
@@ -15,7 +11,7 @@ return {
 			fps = 120, -- frames per second. Global setting for all animations
 		},
 		bigfile = {
-			enabled = true,
+			enabled = false,
 			notify = true, -- show notification when big file detected
 			size = 1.5 * 1024 * 1024, -- 1.5MB
 			line_length = 1000, -- average line length (useful for minified files)
@@ -26,104 +22,178 @@ return {
 			paths = {},
 		},
 		dashboard = {
-			width = 64,
+			enabled = true,
+			width = 50, --64
 			pane_gap = 4,
+			autokeys = "1234567890abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ", -- autokey sequence
 			preset = {
+				pick = nil,
+				keys = {
+					{
+						icon = " ",
+						key = "f",
+						desc = "Find File",
+						action = ":lua Snacks.dashboard.pick('files')",
+						indent = 0,
+						padding = 1,
+						gap = 1,
+					},
+					{
+						icon = " ",
+						key = "m",
+						desc = "Mini Files",
+						action = ":lua MiniFiles.open()",
+						indent = 0,
+						padding = 1,
+						gap = 1,
+					},
+					{
+						icon = " ",
+						key = "n",
+						desc = "New File",
+						--action = ":enew | startinsert",
+						action = ":enew | lua require('bufferline').setup(opts) require('lualine').setup(opts)",
+						indent = 0,
+						padding = 1,
+						gap = 1,
+					},
+					{
+						icon = " ",
+						key = "g",
+						desc = "Find Text",
+						action = ":lua Snacks.dashboard.pick('live_grep')",
+						indent = 0,
+						padding = 1,
+						gap = 1,
+					},
+					{
+						icon = " ",
+						key = "r",
+						desc = "Recent Files",
+						action = ":lua Snacks.dashboard.pick('oldfiles')",
+						indent = 0,
+						padding = 1,
+						gap = 1,
+					},
+					{
+						icon = " ",
+						key = "c",
+						desc = "Config",
+						action = ":lua Snacks.dashboard.pick('files', {cwd = vim.fn.stdpath('config')})",
+						indent = 0,
+						padding = 1,
+						gap = 1,
+					},
+					{
+						icon = " ",
+						key = "C",
+						desc = "ColorScheme",
+						action = ":lua Snacks.picker.colorschemes()",
+						indent = 0,
+						padding = 1,
+						gap = 1,
+					},
+					-- {
+					-- 	icon = " ",
+					-- 	key = "s",
+					-- 	desc = "Restore Session",
+					-- 	section = "session",
+					-- 	indent = 0,
+					-- 	padding = 1,
+					-- 	gap = 1,
+					-- },
+					{
+						icon = "󰒲 ",
+						key = "L",
+						desc = "Lazy",
+						action = ":Lazy",
+						enabled = package.loaded.lazy ~= nil,
+						indent = 0,
+						padding = 1,
+						gap = 1,
+					},
+					{ icon = " ", key = "q", desc = "Quit", action = ":qa", indent = 0, padding = 2, gap = 1 },
+				},
+				-- 				header = [[
+				-- ███╗   ██╗ ███████╗  ██████╗  ██╗   ██╗ ██╗ ███╗   ███╗
+				-- ████╗  ██║ ██╔════╝ ██╔═══██╗ ██║   ██║ ██║ ████╗ ████║
+				-- ██╔██╗ ██║ █████╗   ██║   ██║ ██║   ██║ ██║ ██╔████╔██║
+				-- ██║╚██╗██║ ██╔══╝   ██║   ██║ ╚██╗ ██╔╝ ██║ ██║╚██╔╝██║
+				-- ██║ ╚████║ ███████╗ ╚██████╔╝  ╚████╔╝  ██║ ██║ ╚═╝ ██║
+				-- ╚═╝  ╚═══╝ ╚══════╝  ╚═════╝    ╚═══╝   ╚═╝ ╚═╝     ╚═╝]],
 				header = [[
-███╗   ██╗ ███████╗  ██████╗  ██╗   ██╗ ██╗ ███╗   ███╗
-████╗  ██║ ██╔════╝ ██╔═══██╗ ██║   ██║ ██║ ████╗ ████║
-██╔██╗ ██║ █████╗   ██║   ██║ ██║   ██║ ██║ ██╔████╔██║
-██║╚██╗██║ ██╔══╝   ██║   ██║ ╚██╗ ██╔╝ ██║ ██║╚██╔╝██║
-██║ ╚████║ ███████╗ ╚██████╔╝  ╚████╔╝  ██║ ██║ ╚═╝ ██║
-╚═╝  ╚═══╝ ╚══════╝  ╚═════╝    ╚═══╝   ╚═╝ ╚═╝     ╚═╝]],
+██████████████████████████████████████████████████████████████████████
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+######################################################################
+######################################################################
+######################################################################
+======================================================================
+======================================================================
+======================================================================
+......................................................................
+......................................................................
+......................................................................
+......................................................................
+-                                                                    -
+-      ███╗   ██╗ ███████╗  ██████╗  ██╗   ██╗ ██╗ ███╗   ███╗       -
+-      ████╗  ██║ ██╔════╝ ██╔═══██╗ ██║   ██║ ██║ ████╗ ████║       -
+-      ██╔██╗ ██║ █████╗   ██║   ██║ ██║   ██║ ██║ ██╔████╔██║       -
+-      ██║╚██╗██║ ██╔══╝   ██║   ██║ ╚██╗ ██╔╝ ██║ ██║╚██╔╝██║       -
+-      ██║ ╚████║ ███████╗ ╚██████╔╝  ╚████╔╝  ██║ ██║ ╚═╝ ██║       -
+-      ╚═╝  ╚═══╝ ╚══════╝  ╚═════╝    ╚═══╝   ╚═╝ ╚═╝     ╚═╝       -
+-                                                                    -
+......................................................................
+......................................................................
+......................................................................
+......................................................................
+======================================================================
+======================================================================
+======================================================================
+######################################################################
+######################################################################
+######################################################################
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+██████████████████████████████████████████████████████████████████████
+]],
+
 			},
 			sections = {
-				{ section = "header" },
-				-- { section = "keys", gap = 1, padding = 2 },
 				{
-					icon = " ",
-					key = "f",
-					desc = "Find File",
-					action = ":lua Snacks.dashboard.pick('files')",
-					indent = 0,
-					padding = 1,
-					gap = 1,
+					pane = 1,
+					{ section = "header" },
 				},
 				{
-					icon = " ",
-					key = "m",
-					desc = "Mini Files",
-					action = ":lua MiniFiles.open()",
-					indent = 0,
-					padding = 1,
-					gap = 1,
+					pane = 2,
+					--{ section = "header" },
+					{ section = "keys", gap = 1, padding = 1, indent = 0 },
+					{
+						icon = " ",
+						title = "Recent Files",
+						section = "recent_files",
+						indent = 2,
+						padding = { 1, 1 },
+						height = 5,
+					},
+					{
+						icon = " ",
+						title = "Projects",
+						section = "projects",
+						indent = 2,
+						padding = { 1, 1 },
+						height = 5,
+					},
+					-- {
+					--     section = "terminal",
+					--     cmd = "fortune",
+					--     random = 10,
+					--     indent = 0,
+					--     padding = 1,
+					--     height = 2,
+					-- },
+					{ section = "startup", padding = { 2, 0 } },
 				},
-				{
-					icon = " ",
-					key = "n",
-					desc = "New File",
-					action = ":ene | startinsert",
-					indent = 0,
-					padding = 1,
-					gap = 1,
-				},
-				{
-					icon = " ",
-					key = "g",
-					desc = "Find Text",
-					action = ":lua Snacks.dashboard.pick('live_grep')",
-					indent = 0,
-					padding = 1,
-					gap = 1,
-				},
-				{
-					icon = " ",
-					key = "r",
-					desc = "Recent Files",
-					action = ":lua Snacks.dashboard.pick('oldfiles')",
-					indent = 0,
-					padding = 1,
-					gap = 1,
-				},
-				{
-					icon = " ",
-					key = "c",
-					desc = "Config",
-					action = ":lua Snacks.dashboard.pick('files', {cwd = vim.fn.stdpath('config')})",
-					indent = 0,
-					padding = 1,
-					gap = 1,
-				},
-				{
-					icon = " ",
-					key = "C",
-					desc = "ColorScheme",
-					action = ":lua Snacks.picker.colorschemes()",
-					indent = 0,
-					padding = 1,
-					gap = 1,
-				},
-				{
-					icon = " ",
-					key = "s",
-					desc = "Restore Session",
-					section = "session",
-					indent = 0,
-					padding = 1,
-					gap = 1,
-				},
-				{
-					icon = "󰒲 ",
-					key = "L",
-					desc = "Lazy",
-					action = ":Lazy",
-					enabled = package.loaded.lazy ~= nil,
-					indent = 0,
-					padding = 1,
-					gap = 1,
-				},
-				{ icon = " ", key = "q", desc = "Quit", action = ":qa", indent = 0, padding = 2, gap = 1 },
-				{ section = "startup", padding = { 2, 2 } },
 			},
 		},
 		debug = { enabled = true },
@@ -247,7 +317,39 @@ return {
 		image = { enabled = true },
 		input = { enabled = true },
 		layout = { enabled = true },
-		lazygit = { enabled = true },
+		lazygit = {
+			enabled = false,
+			-- automatically configure lazygit to use the current colorscheme
+			-- and integrate edit with the current neovim instance
+			configure = true,
+			-- extra configuration for lazygit that will be merged with the default
+			-- snacks does NOT have a full yaml parser, so if you need `"test"` to appear with the quotes
+			-- you need to double quote it: `"\"test\""`
+			config = {
+				os = { editPreset = "nvim-remote" },
+				gui = {
+					-- set to an empty string "" to disable icons
+					nerdFontsVersion = "3",
+				},
+			},
+			--theme_path = svim.fs.normalize(vim.fn.stdpath("cache") .. "/lazygit-theme.yml"),
+			-- Theme for lazygit
+			theme = {
+				[241] = { fg = "Special" },
+				activeBorderColor = { fg = "MatchParen", bold = true },
+				cherryPickedCommitBgColor = { fg = "Identifier" },
+				cherryPickedCommitFgColor = { fg = "Function" },
+				defaultFgColor = { fg = "Normal" },
+				inactiveBorderColor = { fg = "FloatBorder" },
+				optionsTextColor = { fg = "Function" },
+				searchingActiveBorderColor = { fg = "MatchParen", bold = true },
+				selectedLineBgColor = { bg = "Visual" }, -- set to `default` to have no background colour
+				unstagedChangesColor = { fg = "DiagnosticError" },
+			},
+			win = {
+				style = "lazygit",
+			},
+		},
 		picker = {
 			enabled = true,
 			floating = true,
@@ -400,7 +502,7 @@ return {
 				width = 0.4,
 			},
 			terminal = {
-				--terminal = "/usr/bin/bash", -- 默认终端为 pwsh
+				terminal = "/usr/bin/bash", -- 默认终端为 pwsh
 				stack = true,
 				relative = "editor",
 				border = "rounded",
@@ -550,6 +652,18 @@ return {
 			end,
 			desc = "[Snacks] Git browse",
 		},
+		-- {
+		-- 	"<leader>glg",
+		-- 	function()
+		-- 		require("snacks").lazygit()
+		-- 	end,
+		-- },
+		-- {
+		-- 	"<leader>glo",
+		-- 	function()
+		-- 		require("snacks").lazygit.log()
+		-- 	end,
+		-- },
 		-- notifications
 		{
 			"<leader>sn",
@@ -558,13 +672,13 @@ return {
 			end,
 			desc = "[Snacks] Notification history",
 		},
-		{
-			"<leader>n",
-			function()
-				require("snacks").notifier.show_history()
-			end,
-			desc = "[Snacks] Notification history",
-		},
+		-- {
+		-- 	"<leader>sl",
+		-- 	function()
+		-- 		require("snacks").notifier.show_history()
+		-- 	end,
+		-- 	desc = "[Snacks] Notification history",
+		-- },
 		{
 			"<leader>un",
 			function()
@@ -706,13 +820,13 @@ return {
 			end,
 			desc = "[Snacks] Dim Mode Close",
 		},
-        -- gh
-        -- {
-        --     "<leader>gh",
-        --     function ()
-        --         require("snacks").picker.gh_issue()
-        --     end,
-        --     desc = "[Snacks] GitHub Cli"
-        -- },
+		-- gh
+		-- {
+		--     "<leader>gh",
+		--     function ()
+		--         require("snacks").picker.gh_issue()
+		--     end,
+		--     desc = "[Snacks] GitHub Cli"
+		-- },
 	},
 }

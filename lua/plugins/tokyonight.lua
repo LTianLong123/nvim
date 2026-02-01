@@ -1,8 +1,9 @@
 -- tokyonight颜色主题
-local spec = {
+return {
 	"folke/tokyonight.nvim",
+    --lazy = true,
 	opts = {
-		style = "night",
+		style = "moon",
 		transparent = true, -- 关键：启用透明背景
         terminal_colors = true,
         lualine_bold = true,
@@ -34,8 +35,6 @@ local spec = {
         end
 	end,
 }
-
-return spec
 
 --return{
 --    "folke/tokyonight.nvim",

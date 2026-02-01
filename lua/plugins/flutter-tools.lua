@@ -1,9 +1,9 @@
 -- flutter开发工具
 return {
 	"nvim-flutter/flutter-tools.nvim",
-	lazy = true,
+	--lazy = true,
     --event = "BufReadPost",
-    ft = { "dart" },
+    ft = "dart",
 	dependencies = {
 		"nvim-lua/plenary.nvim",
 		"stevearc/dressing.nvim", -- optional for vim.ui.select

@@ -16,7 +16,7 @@ return {
 			},
 		},
 	},
-	event = "VeryLazy",
+	cmd = "Mason",
     --lazy = true,
 	config = function(_, opts)
 		require("mason").setup(opts)

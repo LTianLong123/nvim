@@ -98,7 +98,7 @@ kp.set("n", "<leader>s<Up>", "<C-w>+", { desc = "[N] Resize Window to Up", silen
 kp.set("n", "<leader>s<Right>", "<C-w>>", { desc = "[N] Resize Window to Right", silent = true })
 
 --- 取消高亮
-kp.set("n", "<leader>nh", ":nohl<CR>", { desc = "[N] No Highlight", silent = true })
+kp.set("n", "<leader>nh", "<Cmd>nohl<CR>", { desc = "[N] No Highlight", silent = true })
 
 --- 复制行内容
 kp.set("n", "<leader>yb", "y^", { desc = "[Yank] Copy from cursor to the begin", silent = true }) -- 复制光标到行开头的内容
@@ -119,37 +119,38 @@ kp.set("n", "<leader>gn", function ()
 end, { desc = "[N] Diagnostic", silent = true })
 
 -- 临时界面
-kp.set("n", "<leader>fs", "<Cmd>new | set buftype=nofile bufhidden=wipe noswapfile<CR>", { desc = "[N] New Scratch File", silent = true })
+kp.set("n", "<leader>nf", "<Cmd>enew<CR>", { desc = "[N] New Scratch File", silent = true })
 
 ----------------- 插件 ------------------------------
 --- Lazy
-kp.set("n", "<leader>lz", ":Lazy<CR>", { silent = true, desc = "Open Lazy" })
+kp.set("n", "<leader>lz", "<Cmd>Lazy<CR>", { silent = true, desc = "Open Lazy" })
 
 --- nvim-tree
-kp.set("n", "<leader>e", ":NvimTreeToggle<CR>", { silent = true, desc = "Open/Close NvimTree" })
+kp.set("n", "<leader>e", "<Cmd>NvimTreeToggle<CR>", { silent = true, desc = "Open/Close NvimTree" })
 
 --- bufferline
-kp.set("n", "<leader>b]", ":bnext<CR>", { silent = true, desc = "[Buffers] Move to next Buffer" }) -- 跳转至下一个标签页
-kp.set("n", "L", ":bnext<CR>", { silent = true, desc = "[Buffers] Move to next Buffer" }) -- 跳转至下一个标签页
-kp.set("n", "<leader>b[", ":bprevious<CR>", { silent = true, desc = "[Buffers] Move to previous Buffer" }) -- 跳转至上一个标签页
-kp.set("n", "H", ":bprevious<CR>", { silent = true, desc = "[Buffers] Move to previous Buffer" }) -- 跳转至上一个标签页
-kp.set("n", "<leader>bp", ":BufferLinePick<CR>", { silent = true, desc = "[Buffers] Pick Buffers" }) -- 选择标签页
-kp.set("n", "<leader>bd", ":bdelete<CR>", { silent = true, desc = "[Buffers] Delete Buffer" }) -- 删除标签页
+kp.set("n", "<leader>bl", "<Cmd>lua require('bufferline').setup()<CR>", { desc = "[Buffers] Open BufferLine", silent = true })
+kp.set("n", "<leader>b]", "<Cmd>bnext<CR>", { silent = true, desc = "[Buffers] Move to next Buffer" }) -- 跳转至下一个标签页
+kp.set("n", "L", "<Cmd>bnext<CR>", { silent = true, desc = "[Buffers] Move to next Buffer" }) -- 跳转至下一个标签页
+kp.set("n", "<leader>b[", "<Cmd>bprevious<CR>", { silent = true, desc = "[Buffers] Move to previous Buffer" }) -- 跳转至上一个标签页
+kp.set("n", "H", "<Cmd>bprevious<CR>", { silent = true, desc = "[Buffers] Move to previous Buffer" }) -- 跳转至上一个标签页
+kp.set("n", "<leader>bp", "<Cmd>BufferLinePick<CR>", { silent = true, desc = "[Buffers] Pick Buffers" }) -- 选择标签页
+kp.set("n", "<leader>bd", "<Cmd>bdelete<CR>", { silent = true, desc = "[Buffers] Delete Buffer" }) -- 删除标签页
 
 --- hop
-kp.set("n", "<leader>hp", ":HopWord<CR>", { silent = true }) -- 跳转字词
+kp.set("n", "<leader>hp", "<Cmd>HopWord<CR>", { silent = true }) -- 跳转字词
 
 -- telescope
 --kp.set("n", "<leader>ff", ":Telescope find_files<CR>", { silent = true }) -- 查找文件名
-kp.set("n", "<leader>fg", ":Telescope live_grep<CR>", { silent = true }) -- 查找内容
-kp.set("n", "<leader>fb", ":Telescope buffers<CR>", { silent = true }) -- 查找标签页
+kp.set("n", "<leader>fg", "<Cmd>Telescope live_grep<CR>", { silent = true }) -- 查找内容
+kp.set("n", "<leader>fb", "<Cmd>Telescope buffers<CR>", { silent = true }) -- 查找标签页
 --kp.set("n", "<leader>fh", ":Telescope help_tags<CR>", { silent = true }) -- 帮助提示
-kp.set("n", "<leader>fc", ":Telescope colorscheme<CR>", { silent = true }) -- 预览主题颜色
-kp.set("n", "<leader>fo", ":Telescope oldfiles<CR>", { silent = true }) -- 查找历史文件
-kp.set("n", "<leader>fp", ":Telescope git_files<CR>", { silent = true }) -- 查找git提交
+kp.set("n", "<leader>fc", "<Cmd>Telescope colorscheme<CR>", { silent = true }) -- 预览主题颜色
+kp.set("n", "<leader>fo", "<Cmd>Telescope oldfiles<CR>", { silent = true }) -- 查找历史文件
+kp.set("n", "<leader>fp", "<Cmd>Telescope git_files<CR>", { silent = true }) -- 查找git提交
 
 -- snacks(for keymaps,see snacks.lua)
-kp.set("n", "<leader>sd", ":lua Snacks.dashboard()<CR>", { desc = "[Snacks] Open Dashboard" }, { silent = true })
+kp.set("n", "<leader>sd", "<Cmd>lua Snacks.dashboard()<CR>", { desc = "[Snacks] Open Dashboard" }, { silent = true })
 
 -- 终端设置
 kp.set({ "n", "i" }, "<A-->", "<Cmd>exe winheight(0)/3.'split' | term<CR>", { silent = true, desc = "[Term] Open Bottom Terminal" })
@@ -173,10 +174,10 @@ kp.set(
 )
 
 -- showkeys
-kp.set({ "n", "i", "v" }, "<leader>ks", ":ShowkeysToggle<CR>", { desc = "Show Keys", silent = true })
+kp.set({ "n", "i", "v" }, "<leader>ks", "<Cmd>ShowkeysToggle<CR>", { desc = "Show Keys", silent = true })
 
 -- open mini files
-kp.set("n", "<leader>mf", ":lua MiniFiles.open()<CR>", { silent = true, desc = "Open MiniFiles" })
+kp.set("n", "<leader>mf", "<Cmd>lua MiniFiles.open()<CR>", { silent = true, desc = "Open MiniFiles" })
 
 -- markdown-preview
 kp.set(
@@ -190,7 +191,7 @@ kp.set(
 kp.set(
 	"n",
 	"<leader>km",
-	":e ~/.config/nvim/lua/core/keymaps.lua<CR>",
+	"<Cmd>e ~/.config/nvim/lua/core/keymaps.lua<CR>",
     { desc = "Open keymaps.lua File", silent = true }
 )
 
@@ -198,7 +199,7 @@ kp.set(
 kp.set(
 	"n",
 	"<leader>fo",
-	":e ~/.config/nvim/lua/core/options.lua<CR>",
+	"<Cmd>e ~/.config/nvim/lua/core/options.lua<CR>",
 	{ desc = "Open options.lua File", silent = true }
 )
 
@@ -214,13 +215,13 @@ kp.set("n", "<leader>ct", "<Cmd>ColorizerToggle<CR>", { silent = true, desc = "[
 kp.set("n", "<leader>kp", "<Cmd>WhichKey<CR>", { desc = "Which-Key", silent = true })
 
 --lspsaga
-kp.set("n", "<leader>lr", ":Lspsaga rename<CR>", { desc = "[Lspsaga] Rename" }) -- 变量重命名
-kp.set("n", "<leader>lc", ":Lspsaga code_action<CR>", { desc = "[Lspsaga] Code Action" }) -- 提供快速修改
-kp.set("n", "<leader>ldg", ":Lspsaga goto_definition<CR>", { desc = "[Lspsaga] Go to Definition" }) -- 跳转到定义处
-kp.set("n", "<leader>ldp", ":Lspsaga peek_definition<CR>", { desc = "[Lspsaga] Peek Definition" }) -- new
-kp.set("n", "<leader>ldl", ":Lspsaga show_line_diagnostics<CR>", { desc = "[Lspsaga] Show Line Diagnostics" }) -- 跳转到定义处
-kp.set("n", "<leader>ldc", ":Lspsaga show_cursor_diagnostics<CR>", { desc = "[Lspsaga] Show Cursor Diagnostics" }) -- 跳转到定义处
-kp.set("n", "<leader>lh", ":Lspsaga hover_doc<CR>", { desc = "[Lspsaga] Hover Document" }) -- 显示帮助文档
-kp.set("n", "<leader>lR", ":Lspsaga finder<CR>", { desc = "[Lspsaga] Finder" }) -- 寻找变量的引用
-kp.set("n", "<leader>ln", ":Lspsaga diagnostic_jump_next<CR>", { desc = "[Lspsaga] Diagnostic Jump Next" }) -- 跳转至下一个警告
-kp.set("n", "<leader>lp", ":Lspsaga diagnostic_jump_prev<CR>", { desc = "[Lspsaga] Diagnostic Jump Preview" }) -- 跳转至上一个警告
+kp.set("n", "<leader>lr", "<Cmd>Lspsaga rename<CR>", { desc = "[Lspsaga] Rename" }) -- 变量重命名
+kp.set("n", "<leader>lc", "<Cmd>Lspsaga code_action<CR>", { desc = "[Lspsaga] Code Action" }) -- 提供快速修改
+kp.set("n", "<leader>ldg", "<Cmd>Lspsaga goto_definition<CR>", { desc = "[Lspsaga] Go to Definition" }) -- 跳转到定义处
+kp.set("n", "<leader>ldp", "<Cmd>Lspsaga peek_definition<CR>", { desc = "[Lspsaga] Peek Definition" }) -- new
+kp.set("n", "<leader>ldl", "<Cmd>Lspsaga show_line_diagnostics<CR>", { desc = "[Lspsaga] Show Line Diagnostics" }) -- 跳转到定义处
+kp.set("n", "<leader>ldc", "<Cmd>Lspsaga show_cursor_diagnostics<CR>", { desc = "[Lspsaga] Show Cursor Diagnostics" }) -- 跳转到定义处
+kp.set("n", "<leader>lh", "<Cmd>Lspsaga hover_doc<CR>", { desc = "[Lspsaga] Hover Document" }) -- 显示帮助文档
+kp.set("n", "<leader>lR", "<Cmd>Lspsaga finder<CR>", { desc = "[Lspsaga] Finder" }) -- 寻找变量的引用
+kp.set("n", "<leader>ln", "<Cmd>Lspsaga diagnostic_jump_next<CR>", { desc = "[Lspsaga] Diagnostic Jump Next" }) -- 跳转至下一个警告
+kp.set("n", "<leader>lp", "<Cmd>Lspsaga diagnostic_jump_prev<CR>", { desc = "[Lspsaga] Diagnostic Jump Preview" }) -- 跳转至上一个警告

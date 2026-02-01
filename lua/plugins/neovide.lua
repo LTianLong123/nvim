@@ -1,7 +1,8 @@
 -- neovide:图形化neovim
 return {
 	"neovide/neovide",
-	lazy = false,
+	lazy = true,
+    --event = "VeryLazy",
 	--cmd = "Neovide",
 	opts = {},
 	config = function()
