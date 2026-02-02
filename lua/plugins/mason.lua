@@ -70,7 +70,7 @@ return {
 			["json-lsp"] = {},
 			texlab = {},
 			["rust-analyzer"] = {},
-			["vue-language-server"] = {},
+			--["vue-language-server"] = {},
 			tinymist = {},
 			--dcm = {},
 		}
