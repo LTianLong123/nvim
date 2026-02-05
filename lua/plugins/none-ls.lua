@@ -62,6 +62,7 @@ return {
 						"typescriptreact",
 						"markdown",
 						"json",
+                        "jsonc"
 					},
 					extra_args = { "--prose-wrap", "always" }, -- 对 Markdown 自动换行
 				}),

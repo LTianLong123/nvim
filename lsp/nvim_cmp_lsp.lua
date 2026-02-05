@@ -55,7 +55,8 @@ vim.lsp.config("lua_ls", {
 	},
 })
 
-vim.lsp.config("css-lsp", {
+-- css-lsp | cssls
+vim.lsp.config("cssls", {
 	cmd = { "vscode-css-language-server", "--stdio" },
 	filetypes = { "css", "scss", "less" },
 	init_options = {
@@ -90,14 +91,16 @@ vim.lsp.config("html-lsp", {
 	settings = {},
 })
 
-vim.lsp.config("bash-language-server", {
+-- bash-language-server | bashls
+vim.lsp.config("bashls", {
 	filetypes = { "bash", "zsh", "sh" },
 	cmd = { "bash-language-server", "start" },
 	root_markers = { ".git" },
 	capabilities = capabilities,
 })
 
-vim.lsp.config("typescript-language-server", {
+-- typescript-language-server | ts_ls
+vim.lsp.config("ts_ls", {
 	filetypes = { "javascript", "javascriptreact", "javascript.jsx", "typescript", "typescriptreact", "typescript.tsx" },
 	capabilities = capabilities,
 	cmd = { "typescript-language-server", "--stdio" },
@@ -106,7 +109,8 @@ vim.lsp.config("typescript-language-server", {
 	},
 })
 
-vim.lsp.config("json-lsp", {
+-- json-lsp | jsonls
+vim.lsp.config("jsonls", {
 	filetypes = { "json", "jsonc" },
 	init_options = {
 		provideFormatter = true,
