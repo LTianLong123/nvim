@@ -7,7 +7,7 @@ return {
 		signs_staged_enable = true,
 		numhl = true,  --行号高亮
 		linehl = false,  --行高亮
-		word_diff = true,
+		word_diff = false,
 		watch_gitdir = {
 			follow_files = true,
 		},

@@ -13,6 +13,8 @@ return {
 		"rafamadriz/friendly-snippets", -- 通用代码片段
 		--'nvim-tree/nvim-web-devicons',  -- 图标
 		"onsails/lspkind.nvim", -- 图标补全
+        'hrsh7th/cmp-vsnip',  --vsnip
+        'hrsh7th/vim-vsnip'
 	},
 	event = "BufReadPost",
 	opts = {},
@@ -44,6 +46,10 @@ return {
 		end
 
 		cmp.setup({
+			window = {
+				completion = cmp.config.window.bordered(),
+				documentation = cmp.config.window.bordered(),
+			},
 			formatting = {
 				format = lspkind.cmp_format({
 					mode = "symbol_text", -- 同时显示图标和文本
@@ -134,7 +140,7 @@ return {
 				{ name = "buffer" },
 			}),
 		})
-		cmp.setup.cmdline({ ":", "/", "?" }, {
+		cmp.setup.cmdline({ ":", "/", "?", "!" }, {
 			mapping = cmp.mapping.preset.cmdline(), -- 启用默认快捷键
 			sources = {
 				{ name = "cmdline" }, -- 命令行历史补全

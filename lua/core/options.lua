@@ -9,11 +9,11 @@ opt.termguicolors = true
 opt.background = "dark"
 
 --- backspace设置
-opt.backspace = {"start","eol","indent"}
+opt.backspace = { "start", "eol", "indent" }
 
 -- 文件编码
-vim.g.encoding = "UTF-8"  -- vim内部使用编码
-opt.fileencoding = "UTF-8"  -- 文件默认保存编码
+vim.g.encoding = "UTF-8" -- vim内部使用编码
+opt.fileencoding = "UTF-8" -- 文件默认保存编码
 vim.scriptencoding = "UTF-8"
 
 --- 侧边栏
@@ -52,7 +52,7 @@ opt.swapfile = false --禁用交换文件
 opt.undofile = true --启用持久化Undo
 
 --- 行包裹
-opt.wrap = true  -- true
+opt.wrap = true -- true
 
 --- 新建窗口
 opt.splitright = true
@@ -71,7 +71,7 @@ opt.smartcase = true
 opt.mouse:append("a")
 
 --- 底边操作显示栏
-opt.showcmd = false  --true
+opt.showcmd = false --true
 opt.wildmenu = true
 opt.cmdheight = 0
 opt.laststatus = 0
@@ -79,7 +79,7 @@ opt.showmode = false -- 不显示模式
 opt.inccommand = "split"
 
 --- 剪贴板
-opt.clipboard:append("unnamedplus")  --系统 --> vim
+opt.clipboard:append("unnamedplus") --系统 --> vim
 -- opt.clipboard:append("unnamed")  --vim --> 系统
 
 --- 光标及所在行
@@ -97,34 +97,76 @@ opt.sidescrolloff = 12
 opt.conceallevel = 2
 
 -- 窗口边框样式
-opt.winborder = 'rounded'
+opt.winborder = "rounded"
 
 -- 虚拟选择()
-opt.virtualedit = 'block'
+opt.virtualedit = "block"
 
 -- 默认shell
 --opt.shell = ""
 -- 让 Neovim 全局使用 pwsh
-if vim.fn.has('win32') == 1 then
-  vim.opt.shell = 'pwsh'
-  vim.opt.shellcmdflag = '-NoLogo -NoProfile -ExecutionPolicy RemoteSigned -Command'
-  vim.opt.shellquote = ''
-  vim.opt.shellxquote = ''
-  vim.opt.shellpipe = '| Out-File -Encoding UTF8 %s'
-  vim.opt.shellredir = '| Out-File -Encoding UTF8 %s'
+if vim.fn.has("win32") == 1 then
+	vim.opt.shell = "pwsh"
+	vim.opt.shellcmdflag = "-NoLogo -NoProfile -ExecutionPolicy RemoteSigned -Command"
+	vim.opt.shellquote = ""
+	vim.opt.shellxquote = ""
+	vim.opt.shellpipe = "| Out-File -Encoding UTF8 %s"
+	vim.opt.shellredir = "| Out-File -Encoding UTF8 %s"
 end
 
 opt.isfname:append("@-@")
 
 opt.title = true
 
-opt.path:append({"**"})
-opt.wildignore:append({"*/.git/*"})
+opt.path:append({ "**" })
+opt.wildignore:append({ "*/.git/*" })
 
 vim.g.editorconfig = true
 
 -- 自定义主题
 --
+
+-- 配置诊断符号
+-- local signs = {
+-- 	Error = "", -- 你可以使用任何你喜欢的字符或 Unicode 符号
+-- 	Warn = "",
+-- 	Hint = "",
+-- 	Info = "",
+-- }
+--
+-- -- 将符号定义注册到 Vim 中
+-- for type, icon in pairs(signs) do
+-- 	local hl = "DiagnosticSign" .. type
+-- 	vim.fn.sign_define(hl, { text = icon, texthl = hl, numhl = hl })
+-- end
+--
+-- -- 全局配置诊断功能
+-- vim.diagnostic.config({
+-- 	virtual_text = false, -- 关闭虚拟文本提示（可选）
+-- 	signs = true, -- 启用符号显示
+-- 	update_in_insert = true,
+-- 	underline = true,
+-- 	severity_sort = true,
+-- })
+
+-- 配置诊断功能，直接在 signs.values 中定义符号
+-- vim.diagnostic.config({
+-- 	virtual_text = false, -- 关闭虚拟文本提示（可选）
+-- 	signs = {
+-- 		-- 启用符号显示
+-- 		active = true,
+-- 		-- 直接在此处定义符号，这是新的推荐方式
+-- 		values = {
+-- 			{ name = "DiagnosticSignError", text = "e" }, -- 'name' 对应内置的高亮组名
+-- 			{ name = "DiagnosticSignWarn", text = "w" },
+-- 			{ name = "DiagnosticSignHint", text = "H" },
+-- 			{ name = "DiagnosticSignInfo", text = "I" },
+-- 		},
+-- 	},
+-- 	update_in_insert = true,
+-- 	underline = true,
+-- 	severity_sort = true,
+-- })
 
 --- 插件
 -- nvimtree
@@ -133,8 +175,8 @@ vim.g.loaded_netrwPlugin = 1
 
 -- rainbow-delimiters
 vim.g.rainbow_delimiters = {
-    strategy = { [''] = 'global' },
-    query = { [''] = 'rainbow-delimiters' },
+	strategy = { [""] = "global" },
+	query = { [""] = "rainbow-delimiters" },
 }
 
 --- 主题

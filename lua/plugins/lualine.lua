@@ -3,7 +3,6 @@ return {
 	"nvim-lualine/lualine.nvim",
 	dependencies = { "nvim-tree/nvim-web-devicons" },
 	--event = { "BufReadPost", "BufNewFile" },
-    event = "BufReadPost",
 	opts = function()
 		-- 根据环境动态设置主题
 		-- neivide: github_dark_default; duskfox

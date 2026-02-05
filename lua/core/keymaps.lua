@@ -29,11 +29,11 @@ kp.set({ "n", "x" }, "wq", "<Cmd>wq<CR>", { desc = "Save and Quit", silent = tru
 kp.set({ "n", "x" }, "qa", "<Cmd>q!<CR>", { desc = "Quit Immediately", silent = true })
 
 --- 移动光标
-kp.set({ "n", "x" }, "lb", "^",  { desc = "[N/V] Move to the begin word", silent = true }) -- 跳至行首
+kp.set({ "n", "x" }, "lb", "^", { desc = "[N/V] Move to the begin word", silent = true }) -- 跳至行首
 kp.set({ "n", "x" }, "lg", "g_", { desc = "[N/V] Move to the end word", silent = true }) -- 跳至行首
-kp.set({ "n", "x" }, "l0", "0",  { desc = "[N/V] Move to the begin of line", silent = true }) -- 跳至行尾
-kp.set({ "n", "x" }, "le", "$",  { desc = "[N/V] Move to the end of line", silent = true }) -- 跳至行尾
-kp.set({ "n", "x" }, "gb", "g0",  { desc = "[N/V] Move to the begin of wrap line", silent = true }) -- 跳至行首
+kp.set({ "n", "x" }, "l0", "0", { desc = "[N/V] Move to the begin of line", silent = true }) -- 跳至行尾
+kp.set({ "n", "x" }, "le", "$", { desc = "[N/V] Move to the end of line", silent = true }) -- 跳至行尾
+kp.set({ "n", "x" }, "gb", "g0", { desc = "[N/V] Move to the begin of wrap line", silent = true }) -- 跳至行首
 kp.set({ "n", "x" }, "ge", "g$", { desc = "[N/V] Move to the end of wrap line", silent = true }) -- 跳至行首
 kp.set({ "n", "x" }, "U", "5k", { desc = "[N/V] Move to 5 Lines Above", silent = true }) -- 快速向上移动
 kp.set({ "n", "x" }, "D", "5j", { desc = "[N/V] Move to 5 Lines Below", silent = true }) -- 快速向下移动
@@ -70,8 +70,8 @@ kp.set(
 kp.set({ "n", "x" }, "<leader>po", "<Cmd>Precognition toggle<CR>", { desc = "[Precognition] Toggle", silent = true })
 
 -- 粘贴类型
-kp.set({"n", "x"}, "<leader>pp", "\"0p", { desc = "[Paste] From Local", silent = true })
-kp.set({"n", "x"}, "<leader>pP", "\"+p", { desc = "[Paste] From Outside", silent = true })
+kp.set({ "n", "x" }, "<leader>pp", '"0p', { desc = "[Paste] From Local", silent = true })
+kp.set({ "n", "x" }, "<leader>pP", '"+p', { desc = "[Paste] From Outside", silent = true })
 
 ------ 输入模式
 --- 退出
@@ -111,11 +111,16 @@ kp.set("n", "<A-z>", "<Cmd>set wrap!<CR>", { desc = "[Wrap] Set the stastic of w
 kp.set("n", "<leader>rwg", [[:%s/\<<C-R><C-W>\>//g<Left><Left>]], { desc = "[N] Replace word globally", silent = true })
 
 --- 当前行替换文本
-kp.set("n", "<leader>rwl", [[:s/\<<C-R><C-W>\>//g<Left><Left>]], { desc = "[N] Replace word on current line", silent = true })
+kp.set(
+	"n",
+	"<leader>rwl",
+	[[:s/\<<C-R><C-W>\>//g<Left><Left>]],
+	{ desc = "[N] Replace word on current line", silent = true }
+)
 
 --- 诊断信息
-kp.set("n", "<leader>gn", function ()
-    vim.diagnostic.goto_next()
+kp.set("n", "<leader>gn", function()
+	vim.diagnostic.goto_next()
 end, { desc = "[N] Diagnostic", silent = true })
 
 -- 临时界面
@@ -129,7 +134,12 @@ kp.set("n", "<leader>lz", "<Cmd>Lazy<CR>", { silent = true, desc = "Open Lazy" }
 kp.set("n", "<leader>e", "<Cmd>NvimTreeToggle<CR>", { silent = true, desc = "Open/Close NvimTree" })
 
 --- bufferline
-kp.set("n", "<leader>bl", "<Cmd>lua require('bufferline').setup()<CR>", { desc = "[Buffers] Open BufferLine", silent = true })
+kp.set(
+	"n",
+	"<leader>bl",
+	"<Cmd>lua require('bufferline').setup()<CR>",
+	{ desc = "[Buffers] Open BufferLine", silent = true }
+)
 kp.set("n", "<leader>b]", "<Cmd>bnext<CR>", { silent = true, desc = "[Buffers] Move to next Buffer" }) -- 跳转至下一个标签页
 kp.set("n", "L", "<Cmd>bnext<CR>", { silent = true, desc = "[Buffers] Move to next Buffer" }) -- 跳转至下一个标签页
 kp.set("n", "<leader>b[", "<Cmd>bprevious<CR>", { silent = true, desc = "[Buffers] Move to previous Buffer" }) -- 跳转至上一个标签页
@@ -151,9 +161,15 @@ kp.set("n", "<leader>fp", "<Cmd>Telescope git_files<CR>", { silent = true }) -- 
 
 -- snacks(for keymaps,see snacks.lua)
 kp.set("n", "<leader>sd", "<Cmd>lua Snacks.dashboard()<CR>", { desc = "[Snacks] Open Dashboard" }, { silent = true })
+kp.set("n", "<leader>scs", "<Cmd>lua Snacks.picker.colorschemes()<CR>", { desc = "[Snacks] Colorschemes" }, { silent = true })
 
 -- 终端设置
-kp.set({ "n", "i" }, "<A-->", "<Cmd>exe winheight(0)/3.'split' | term<CR>", { silent = true, desc = "[Term] Open Bottom Terminal" })
+kp.set(
+	{ "n", "i" },
+	"<A-->",
+	"<Cmd>exe winheight(0)/3.'split' | term<CR>",
+	{ silent = true, desc = "[Term] Open Bottom Terminal" }
+)
 kp.set(
 	{ "n", "i" },
 	"<A-\\>",
@@ -192,7 +208,7 @@ kp.set(
 	"n",
 	"<leader>km",
 	"<Cmd>e ~/.config/nvim/lua/core/keymaps.lua<CR>",
-    { desc = "Open keymaps.lua File", silent = true }
+	{ desc = "Open keymaps.lua File", silent = true }
 )
 
 -- open options.lua
@@ -215,13 +231,56 @@ kp.set("n", "<leader>ct", "<Cmd>ColorizerToggle<CR>", { silent = true, desc = "[
 kp.set("n", "<leader>kp", "<Cmd>WhichKey<CR>", { desc = "Which-Key", silent = true })
 
 --lspsaga
-kp.set("n", "<leader>lr", "<Cmd>Lspsaga rename<CR>", { desc = "[Lspsaga] Rename" }) -- 变量重命名
-kp.set("n", "<leader>lc", "<Cmd>Lspsaga code_action<CR>", { desc = "[Lspsaga] Code Action" }) -- 提供快速修改
-kp.set("n", "<leader>ldg", "<Cmd>Lspsaga goto_definition<CR>", { desc = "[Lspsaga] Go to Definition" }) -- 跳转到定义处
-kp.set("n", "<leader>ldp", "<Cmd>Lspsaga peek_definition<CR>", { desc = "[Lspsaga] Peek Definition" }) -- new
-kp.set("n", "<leader>ldl", "<Cmd>Lspsaga show_line_diagnostics<CR>", { desc = "[Lspsaga] Show Line Diagnostics" }) -- 跳转到定义处
-kp.set("n", "<leader>ldc", "<Cmd>Lspsaga show_cursor_diagnostics<CR>", { desc = "[Lspsaga] Show Cursor Diagnostics" }) -- 跳转到定义处
-kp.set("n", "<leader>lh", "<Cmd>Lspsaga hover_doc<CR>", { desc = "[Lspsaga] Hover Document" }) -- 显示帮助文档
-kp.set("n", "<leader>lR", "<Cmd>Lspsaga finder<CR>", { desc = "[Lspsaga] Finder" }) -- 寻找变量的引用
-kp.set("n", "<leader>ln", "<Cmd>Lspsaga diagnostic_jump_next<CR>", { desc = "[Lspsaga] Diagnostic Jump Next" }) -- 跳转至下一个警告
-kp.set("n", "<leader>lp", "<Cmd>Lspsaga diagnostic_jump_prev<CR>", { desc = "[Lspsaga] Diagnostic Jump Preview" }) -- 跳转至上一个警告
+kp.set("n", "<leader>lr", "<Cmd>Lspsaga rename<CR>", { desc = "[Lspsaga] Rename", silent = true }) -- 变量重命名
+kp.set("n", "<leader>lc", "<Cmd>Lspsaga code_action<CR>", { desc = "[Lspsaga] Code Action", silent = true }) -- 提供快速修改
+kp.set("n", "<leader>ldg", "<Cmd>Lspsaga goto_definition<CR>", { desc = "[Lspsaga] Go to Definition", silent = true }) -- 跳转到定义处
+kp.set("n", "<leader>ldp", "<Cmd>Lspsaga peek_definition<CR>", { desc = "[Lspsaga] Peek Definition", silent = true }) -- new
+kp.set(
+	"n",
+	"<leader>ldl",
+	"<Cmd>Lspsaga show_line_diagnostics<CR>",
+	{ desc = "[Lspsaga] Show Line Diagnostics", silent = true }
+) -- 跳转到定义处
+kp.set(
+	"n",
+	"<leader>ldc",
+	"<Cmd>Lspsaga show_cursor_diagnostics<CR>",
+	{ desc = "[Lspsaga] Show Cursor Diagnostics", silent = true }
+) -- 跳转到定义处
+kp.set(
+	"n",
+	"<leader>ldw",
+	"<Cmd>Lspsaga show_workspace_diagnostics<CR>",
+	{ desc = "[Lspsaga] Show Workspace Diagnostics", silent = true }
+) -- 跳转到定义处
+kp.set("n", "<leader>lh", "<Cmd>Lspsaga hover_doc<CR>", { desc = "[Lspsaga] Hover Document", silent = true }) -- 显示帮助文档
+kp.set({ "n", "x" }, "<leader>lR", "<Cmd>Lspsaga finder<CR>", { desc = "[Lspsaga] Finder", silent = true }) -- 寻找变量的引用
+kp.set(
+	"n",
+	"<leader>ljn",
+	"<Cmd>Lspsaga diagnostic_jump_next<CR>",
+	{ desc = "[Lspsaga] Diagnostic Jump Next", silent = true }
+) -- 跳转至下一个警告
+kp.set(
+	"n",
+	"<leader>ljp",
+	"<Cmd>Lspsaga diagnostic_jump_prev<CR>",
+	{ desc = "[Lspsaga] Diagnostic Jump Preview", silent = true }
+) -- 跳转至上一个警告
+kp.set("n", "<leader>lo", "<Cmd>Lspsaga outline<CR>", { desc = "[Lspsaga] Outline", silent = true }) -- 打开代码结构
+kp.set(
+	"n",
+	"<leader>lp",
+	"<Cmd>Lspsaga preview_definition<CR>",
+	{ desc = "[Lspsaga] Preview Definition", silent = true }
+) --
+kp.set("n", "<leader>ls", "<Cmd>Lspsaga signature_help<CR>", { desc = "[Lspsaga] Signature Help", silent = true }) --
+
+-- Gitsigns
+kp.set("n", "<leader>gs", "<Cmd> lua require('gitsigns').stage_hunk()<CR>", { desc = "[Gitsigns] Stage Hunk", silent = true })
+kp.set("n", "<leader>gu", "<Cmd> lua require('gitsigns').undo_stage_hunk()<CR>", { desc = "[Gitsigns] Undo Stage Hunk", silent = true })
+kp.set("n", "<leader>gr", "<Cmd> lua require('gitsigns').reset_hunk()<CR>", { desc = "[Gitsigns] Reset Hunk", silent = true })
+kp.set("n", "<leader>gp", "<Cmd> lua require('gitsigns').preview_hunk()<CR>", { desc = "[Gitsigns] Preview Hunk", silent = true })
+kp.set("n", "<leader>gb", "<Cmd> lua require('gitsigns').blame_line()<CR>", { desc = "[Gitsigns] Blame Line", silent = true })
+--kp.set("n", "<leader>gd", "<Cmd> lua require('gitsigns').diffthis('~1')<CR>", { desc = "[Gitsigns] Diff This", silent = true })
+kp.set("n", "<leader>gn", "<Cmd> lua require('gitsigns').next_hunk()<CR>", { desc = "[Gitsigns] Next Hunk", silent = true })

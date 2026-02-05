@@ -157,7 +157,6 @@ return {
 @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
 ██████████████████████████████████████████████████████████████████████
 ]],
-
 			},
 			sections = {
 				{
@@ -220,7 +219,7 @@ return {
 			end,
 		},
 		explorer = {
-			enabled = false,
+			enabled = true,
 			replace_netrw = true, -- Replace netrw with the snacks explorer
 			trash = true, -- Use the system trash when deleting files
 		},
@@ -396,25 +395,101 @@ return {
 		},
 		notifier = {
 			enabled = true,
-			style = "notification",
+			style = "notification", --compact | notification
+			timeout = 3000, -- default timeout in ms
+			width = { min = 40, max = 0.4 },
+			height = { min = 1, max = 0.6 },
+			-- editor margin to keep free. tabline and statusline are taken into account automatically
+			margin = { top = 0, right = 1, bottom = 0 },
+			padding = true, -- add 1 cell of left/right padding to the notification window
+			gap = 0, -- gap between notifications
+			sort = { "level", "added" }, -- sort by level and time
+			-- minimum log level to display. TRACE is the lowest
+			-- all notifications are stored in history
+			level = vim.log.levels.TRACE,
+			icons = {
+				error = " ",
+				warn = " ",
+				info = " ",
+				debug = " ",
+				trace = " ",
+			},
+			-- keep = function(notif)
+			-- 	return vim.fn.getcmdpos() > 0
+			-- end,
+			top_down = true, -- place notifications from top to bottom
+			date_format = "%R", -- time format for notifications
+			-- format for footer when more lines are available
+			-- `%d` is replaced with the number of lines.
+			-- only works for styles with a border
+			---@type string|boolean
+			more_format = " ↓ %d lines ",
+			refresh = 50, -- refresh at most every 50ms
 		},
 		notify = { enabled = true },
-		profiler = { enabled = true },
-		quickfile = { enabled = true },
+		profiler = { enabled = false },
+		quickfile = {
+			enabled = true,
+			-- any treesitter langs to exclude
+			exclude = { "latex" },
+		},
 		rename = { enabled = true },
 		scope = {
 			enabled = true,
 			cursor = false,
 		},
-		scratch = { enabled = true },
+		scratch = {
+			enabled = true,
+			name = "Scratch",
+			ft = function()
+				if vim.bo.buftype == "" and vim.bo.filetype ~= "" then
+					return vim.bo.filetype
+				end
+				return "markdown"
+			end,
+			---@type string|string[]?
+			icon = nil, -- `icon|{icon, icon_hl}`. defaults to the filetype icon
+			root = vim.fn.stdpath("data") .. "/scratch",
+			autowrite = true, -- automatically write when the buffer is hidden
+			-- unique key for the scratch file is based on:
+			-- * name
+			-- * ft
+			-- * vim.v.count1 (useful for keymaps)
+			-- * cwd (optional)
+			-- * branch (optional)
+			filekey = {
+				id = nil, ---@type string? unique id used instead of name for the filename hash
+				cwd = true, -- use current working directory
+				branch = true, -- use current branch name
+				count = true, -- use vim.v.count1
+			},
+			win = { style = "scratch" },
+			win_by_ft = {
+				lua = {
+					keys = {
+						["source"] = {
+							"<cr>",
+							function(self)
+								local name = "scratch." .. vim.fn.fnamemodify(vim.api.nvim_buf_get_name(self.buf), ":e")
+								require("snacks").debug.run({ buf = self.buf, name = name })
+							end,
+							desc = "Source buffer",
+							mode = { "n", "x" },
+						},
+					},
+				},
+			},
+		},
 		scroll = { enabled = true },
 		statuscolumn = {
 			enabled = true,
 			left = { "mark", "sign" }, -- priority of signs on the left (high to low)
 			right = { "fold", "git" }, -- priority of signs on the right (high to low)
+			-- left = { "fold", "git" },
+			-- right = { "mark", "sign" },
 			folds = {
-				open = false, -- show open fold icons
-				git_hl = false, -- use Git Signs hl for fold icons
+				open = true, -- show open fold icons
+				git_hl = true, -- use Git Signs hl for fold icons
 			},
 			git = {
 				-- patterns to match Git signs
@@ -495,6 +570,43 @@ return {
 					wrap = false,
 					sidescrolloff = 0,
 				},
+			},
+			notification = {
+				border = true,
+				zindex = 100,
+				ft = "markdown",
+				wo = {
+					winblend = 5,
+					wrap = false,
+					conceallevel = 2,
+					colorcolumn = "",
+				},
+				bo = { filetype = "snacks_notif" },
+			},
+			notification_history = {
+				border = true,
+				zindex = 100,
+				width = 0.6,
+				height = 0.6,
+				minimal = false,
+				title = " Notification History ",
+				title_pos = "center",
+				ft = "markdown",
+				bo = { filetype = "snacks_notif_history", modifiable = false },
+				wo = { winhighlight = "Normal:SnacksNotifierHistory" },
+				keys = { q = "close" },
+			},
+			scratch = {
+				width = 100,
+				height = 30,
+				bo = { buftype = "", buflisted = false, bufhidden = "hide", swapfile = false },
+				minimal = false,
+				noautocmd = false,
+				-- position = "right",
+				zindex = 20,
+				wo = { winhighlight = "NormalFloat:Normal" },
+				footer_keys = true,
+				border = true,
 			},
 			split = {
 				position = "bottom",
@@ -639,30 +751,18 @@ return {
 			desc = "[Snacks] Delete buffer",
 		},
 		{
-			"<leader>gb",
+			"<leader>gB",
 			function()
 				require("snacks").git.blame_line()
 			end,
 			desc = "[Snacks] Git blame line",
 		},
-		{
-			"<leader>gB",
-			function()
-				require("snacks").gitbrowse()
-			end,
-			desc = "[Snacks] Git browse",
-		},
 		-- {
-		-- 	"<leader>glg",
+		-- 	"<leader>gB",
 		-- 	function()
-		-- 		require("snacks").lazygit()
+		-- 		require("snacks").gitbrowse()
 		-- 	end,
-		-- },
-		-- {
-		-- 	"<leader>glo",
-		-- 	function()
-		-- 		require("snacks").lazygit.log()
-		-- 	end,
+		-- 	desc = "[Snacks] Git browse",
 		-- },
 		-- notifications
 		{
@@ -767,7 +867,7 @@ return {
 			desc = "[Snacks] Search history",
 		},
 		{
-			"<leader>sc",
+			"<leader>scd",
 			function()
 				require("snacks").picker.commands()
 			end,
@@ -819,6 +919,21 @@ return {
 				require("snacks").dim.disable()
 			end,
 			desc = "[Snacks] Dim Mode Close",
+		},
+		--scratch
+		{
+			"<leader>ss",
+			function()
+				require("snacks").scratch()
+			end,
+			desc = "[Snacks] Toggle Scratch Buffer",
+		},
+		{
+			"<leader>sS",
+			function()
+				require("snacks").scratch.select()
+			end,
+			desc = "[Snacks] Select Scratch Buffer",
 		},
 		-- gh
 		-- {
