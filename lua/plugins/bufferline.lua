@@ -53,7 +53,7 @@ return {
 					filetype = "NvimTree",
 					text = "File Explorer",
 					highlight = "Directory",
-					text_align = "left", -- center|right
+					text_align = "center", -- center|right
 					separator = true,
 				},
 			},

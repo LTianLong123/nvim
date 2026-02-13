@@ -3,8 +3,20 @@ return {
 	{
 		"mfussenegger/nvim-dap",
 		--event = "VeryLazy",
-        lazy = true,
-        cmd = { "DapContinue", "DapToggleBreakpoint" },
+		lazy = true,
+		cmd = { "DapContinue", "DapToggleBreakpoint" },
+		optional = true,
+		dependencies = {
+			"mfussenegger/nvim-dap-python",
+            -- stylua: ignore
+            keys = {
+                { "<leader>dPt", function() require('dap-python').test_method() end, desc = "Debug Method", ft = "python" },
+                { "<leader>dPc", function() require('dap-python').test_class() end, desc = "Debug Class", ft = "python" },
+            },
+			config = function()
+				require("dap-python").setup("debugpy-adapter")
+			end,
+		},
 		config = function()
 			local dap = require("dap")
 			-- require('dap.ext.vscode').load_launchjs(vim.fn.expand '~' .. '/dotfiles/.config/vscode/launch.json', { cppdbg = { 'python', 'qmt' } })
@@ -230,7 +242,7 @@ return {
 	{
 		"rcarriga/nvim-dap-ui",
 		--event = "VeryLazy",
-        lazy = true,
+		lazy = true,
 		dependencies = {
 			"mfussenegger/nvim-dap",
 			"theHamsta/nvim-dap-virtual-text",
@@ -296,12 +308,13 @@ return {
 			})
 
 			-- Custom breakpoint icons
+            --  | 
 			vim.fn.sign_define(
 				"DapBreakpoint",
-				{ text = "", texthl = "DapBreakpoint", linehl = "", numhl = "DapBreakpoint" }
+				{ text = "", texthl = "DapBreakpoint", linehl = "", numhl = "DapBreakpoint" }
 			)
 			vim.fn.sign_define("DapBreakpointCondition", {
-				text = "",
+				text = "",
 				texthl = "DapBreakpointCondition",
 				linehl = "DapBreakpointCondition",
 				numhl = "DapBreakpointCondition",
@@ -353,7 +366,7 @@ return {
 	{
 		-- python debugger
 		"mfussenegger/nvim-dap-python",
-        lazy = true,
+		lazy = true,
 		dependencies = {
 			"mfussenegger/nvim-dap",
 			"rcarriga/nvim-dap-ui",
