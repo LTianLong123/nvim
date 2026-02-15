@@ -161,7 +161,13 @@ kp.set("n", "<leader>fp", "<Cmd>Telescope git_files<CR>", { silent = true }) -- 
 
 -- snacks(for keymaps,see snacks.lua)
 kp.set("n", "<leader>sd", "<Cmd>lua Snacks.dashboard()<CR>", { desc = "[Snacks] Open Dashboard" }, { silent = true })
-kp.set("n", "<leader>scs", "<Cmd>lua Snacks.picker.colorschemes()<CR>", { desc = "[Snacks] Colorschemes" }, { silent = true })
+kp.set(
+	"n",
+	"<leader>scs",
+	"<Cmd>lua Snacks.picker.colorschemes()<CR>",
+	{ desc = "[Snacks] Colorschemes" },
+	{ silent = true }
+)
 
 -- 终端设置
 kp.set(
@@ -277,10 +283,54 @@ kp.set(
 kp.set("n", "<leader>ls", "<Cmd>Lspsaga signature_help<CR>", { desc = "[Lspsaga] Signature Help", silent = true }) --
 
 -- Gitsigns
-kp.set("n", "<leader>gs", "<Cmd> lua require('gitsigns').stage_hunk()<CR>", { desc = "[Gitsigns] Stage Hunk", silent = true })
-kp.set("n", "<leader>gu", "<Cmd> lua require('gitsigns').undo_stage_hunk()<CR>", { desc = "[Gitsigns] Undo Stage Hunk", silent = true })
-kp.set("n", "<leader>gr", "<Cmd> lua require('gitsigns').reset_hunk()<CR>", { desc = "[Gitsigns] Reset Hunk", silent = true })
-kp.set("n", "<leader>gp", "<Cmd> lua require('gitsigns').preview_hunk()<CR>", { desc = "[Gitsigns] Preview Hunk", silent = true })
-kp.set("n", "<leader>gb", "<Cmd> lua require('gitsigns').blame_line()<CR>", { desc = "[Gitsigns] Blame Line", silent = true })
+kp.set(
+	"n",
+	"<leader>gs",
+	"<Cmd> lua require('gitsigns').stage_hunk()<CR>",
+	{ desc = "[Gitsigns] Stage Hunk", silent = true }
+)
+kp.set(
+	"n",
+	"<leader>gu",
+	"<Cmd> lua require('gitsigns').undo_stage_hunk()<CR>",
+	{ desc = "[Gitsigns] Undo Stage Hunk", silent = true }
+)
+kp.set(
+	"n",
+	"<leader>gr",
+	"<Cmd> lua require('gitsigns').reset_hunk()<CR>",
+	{ desc = "[Gitsigns] Reset Hunk", silent = true }
+)
+kp.set(
+	"n",
+	"<leader>gp",
+	"<Cmd> lua require('gitsigns').preview_hunk()<CR>",
+	{ desc = "[Gitsigns] Preview Hunk", silent = true }
+)
+kp.set(
+	"n",
+	"<leader>gb",
+	"<Cmd> lua require('gitsigns').blame_line()<CR>",
+	{ desc = "[Gitsigns] Blame Line", silent = true }
+)
 --kp.set("n", "<leader>gd", "<Cmd> lua require('gitsigns').diffthis('~1')<CR>", { desc = "[Gitsigns] Diff This", silent = true })
-kp.set("n", "<leader>gn", "<Cmd> lua require('gitsigns').next_hunk()<CR>", { desc = "[Gitsigns] Next Hunk", silent = true })
+kp.set(
+	"n",
+	"<leader>gn",
+	"<Cmd> lua require('gitsigns').next_hunk()<CR>",
+	{ desc = "[Gitsigns] Next Hunk", silent = true }
+)
+
+-- nvim-surround
+kp.set("n", '<leader>nsw"', 'Bi"<Esc>Ea"<Esc>', { desc = '[N-Surr] Add "" Surround Word', silent = true })
+kp.set("n", "<leader>nsw'", "Bi'<Esc>Ea'<Esc>", { desc = "[N-Surr] Add '' Surround Word", silent = true })
+kp.set("n", "<leader>nsw<", "Bi<<Esc>Ea><Esc>", { desc = '[N-Surr] Add <> Surround Word', silent = true })
+kp.set("n", '<leader>nsw(', 'Bi(<Esc>Ea)<Esc>', { desc = '[N-Surr] Add () Surround Word', silent = true })
+kp.set("n", '<leader>nsw[', 'Bi[<Esc>Ea]<Esc>', { desc = '[N-Surr] Add [] Surround Word', silent = true })
+kp.set("n", '<leader>nsw{', 'Bi{<Esc>Ea}<Esc>', { desc = '[N-Surr] Add {} Surround Word', silent = true })
+kp.set("n", '<leader>nsl"', '^i"<Esc>$a"<Esc>', { desc = '[N-Surr] Add "" Surround Line', silent = true })
+kp.set("n", "<leader>nsl'", "^i'<Esc>$a'<Esc>", { desc = "[N-Surr] Add '' Surround Line", silent = true })
+kp.set("n", "<leader>nsl<", "^i<<Esc>$a><Esc>", { desc = '[N-Surr] Add <> Surround Line', silent = true })
+kp.set("n", '<leader>nsl(', '^i(<Esc>$a)<Esc>', { desc = '[N-Surr] Add () Surround Line', silent = true })
+kp.set("n", '<leader>nsl[', '^i[<Esc>$a]<Esc>', { desc = '[N-Surr] Add [] Surround Line', silent = true })
+kp.set("n", '<leader>nsl{', '^i{<Esc>$a}<Esc>', { desc = '[N-Surr] Add {} Surround Line', silent = true })
