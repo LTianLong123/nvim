@@ -1,7 +1,6 @@
 -- 显示文件树
 return {
 	"nvim-tree/nvim-tree.lua",
-	--event = "VeryLazy",
 	cmd = "NvimTreeToggle",
 	dependencies = { "nvim-tree/nvim-web-devicons" },
 	opts = {

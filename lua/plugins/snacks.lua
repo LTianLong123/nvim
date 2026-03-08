@@ -231,8 +231,8 @@ return {
 			end,
 		},
 		explorer = {
-			enabled = false,
-			replace_netrw = false, -- Replace netrw with the snacks explorer
+			enabled = true,
+			replace_netrw = true, -- Replace netrw with the snacks explorer
 			trash = false, -- Use the system trash when deleting files
 		},
 		gh = {
@@ -452,14 +452,14 @@ return {
 						list = {
 							keys = {
 								["<BS>"] = "explorer_up",
-								["l"] = "confirm",
+								["o"] = "confirm",  -- l;
 								["h"] = "explorer_close", -- close directory
 								["a"] = "explorer_add",
 								["d"] = "explorer_del",
 								["r"] = "explorer_rename",
 								["c"] = "explorer_copy",
 								["m"] = "explorer_move",
-								["o"] = "explorer_open", -- open with system application
+								["O"] = "explorer_open", -- open with system application
 								["P"] = "toggle_preview",
 								["y"] = { "explorer_yank", mode = { "n", "x" } },
 								["p"] = "explorer_paste",
@@ -968,7 +968,7 @@ return {
 				border = "rounded",
 				position = "bottom", -- float
 				backdrop = 60,
-				height = 0.36,
+				height = 0.45,  -- 0.36
 				width = 1, -- 0.9
 				zindex = 50,
 			},
@@ -1092,7 +1092,7 @@ return {
 	},
 	keys = {
 		{
-			"<leader>bD",
+			"<leader>bd",
 			function()
 				require("snacks").bufdelete()
 			end,
@@ -1120,13 +1120,6 @@ return {
 			end,
 			desc = "[Snacks] Notification history",
 		},
-		-- {
-		-- 	"<leader>sl",
-		-- 	function()
-		-- 		require("snacks").notifier.show_history()
-		-- 	end,
-		-- 	desc = "[Snacks] Notification history",
-		-- },
 		{
 			"<leader>un",
 			function()
@@ -1283,13 +1276,12 @@ return {
 			end,
 			desc = "[Snacks] Select Scratch Buffer",
 		},
-		-- gh
-		-- {
-		--     "<leader>gh",
-		--     function ()
-		--         require("snacks").picker.gh_issue()
-		--     end,
-		--     desc = "[Snacks] GitHub Cli"
-		-- },
+        {
+            "<leader>e",
+            function ()
+                require("snacks").explorer()
+            end,
+            desc = "[Snacks] Explorer"
+        }
 	},
 }

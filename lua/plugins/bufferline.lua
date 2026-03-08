@@ -2,7 +2,7 @@
 return {
 	"akinsho/bufferline.nvim",
 	event = "VeryLazy",
-    --event = "BufReadPost",
+	--event = "BufReadPost",
 	dependencies = {
 		"nvim-tree/nvim-web-devicons",
 		"lewis6991/gitsigns.nvim",
@@ -48,14 +48,22 @@ return {
 			--diagnostics_indicator = function(count, level, diagnostics_dict, context)
 			--return "("..count..")"
 			--end,
-
+            -- stylua: ignore
+            close_command = function(n) require("snacks").bufdelete(n) end,
+            -- stylua: ignore
+            right_mouse_command = function(n) require("snacks").bufdelete(n) end,
 			offsets = {
+                -- nvim-tree
 				{
 					filetype = "NvimTree",
 					text = "File Explorer",
 					highlight = "Directory",
 					text_align = "center", -- center|right
 					separator = true,
+				},
+                -- snacks.explorer
+				{
+					filetype = "snacks_layout_box",
 				},
 			},
 			color_icons = true,

@@ -74,7 +74,7 @@ opt.mouse:append("a")
 opt.showcmd = false --true
 opt.wildmenu = true
 opt.cmdheight = 0
-opt.laststatus = 0
+opt.laststatus = 3
 opt.showmode = false -- 不显示模式
 opt.inccommand = "split"
 

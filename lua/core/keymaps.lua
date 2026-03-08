@@ -131,7 +131,7 @@ kp.set("n", "<leader>nf", "<Cmd>enew<CR>", { desc = "[N] New Scratch File", sile
 kp.set("n", "<leader>lz", "<Cmd>Lazy<CR>", { silent = true, desc = "Open Lazy" })
 
 --- nvim-tree
-kp.set("n", "<leader>e", "<Cmd>NvimTreeToggle<CR>", { silent = true, desc = "Open/Close NvimTree" })
+kp.set("n", "<leader>E", "<Cmd>NvimTreeToggle<CR>", { silent = true, desc = "Open/Close NvimTree" })
 
 --- bufferline
 kp.set(
@@ -145,7 +145,7 @@ kp.set("n", "L", "<Cmd>bnext<CR>", { silent = true, desc = "[Buffers] Move to ne
 kp.set("n", "<leader>b[", "<Cmd>bprevious<CR>", { silent = true, desc = "[Buffers] Move to previous Buffer" }) -- 跳转至上一个标签页
 kp.set("n", "H", "<Cmd>bprevious<CR>", { silent = true, desc = "[Buffers] Move to previous Buffer" }) -- 跳转至上一个标签页
 kp.set("n", "<leader>bp", "<Cmd>BufferLinePick<CR>", { silent = true, desc = "[Buffers] Pick Buffers" }) -- 选择标签页
-kp.set("n", "<leader>bd", "<Cmd>bdelete<CR>", { silent = true, desc = "[Buffers] Delete Buffer" }) -- 删除标签页
+kp.set("n", "<leader>bD", "<Cmd>bdelete<CR>", { silent = true, desc = "[Buffers] Delete Buffer" }) -- 删除标签页
 
 --- hop
 kp.set("n", "<leader>hp", "<Cmd>HopWord<CR>", { silent = true }) -- 跳转字词
@@ -334,3 +334,6 @@ kp.set("n", "<leader>nsl<", "^i<<Esc>$a><Esc>", { desc = '[N-Surr] Add <> Surrou
 kp.set("n", '<leader>nsl(', '^i(<Esc>$a)<Esc>', { desc = '[N-Surr] Add () Surround Line', silent = true })
 kp.set("n", '<leader>nsl[', '^i[<Esc>$a]<Esc>', { desc = '[N-Surr] Add [] Surround Line', silent = true })
 kp.set("n", '<leader>nsl{', '^i{<Esc>$a}<Esc>', { desc = '[N-Surr] Add {} Surround Line', silent = true })
+
+-- avante
+kp.set("n", "<leader>aam", "<Cmd>AvanteModels<CR>", { desc = "[Avante] Choose Models", silent = true })
