@@ -7,7 +7,7 @@ return {
 	},
 	ft = "python", -- Load when opening Python files
 	keys = {
-		{ "<leader>vf", "<cmd>VenvSelect<cr>", { desc = "[Venv] Find and Select" } }, -- Open picker on keymap
+		-- { "<leader>vf", "<cmd>VenvSelect<cr>", { desc = "[Venv] Find and Select" } }, -- Open picker on keymap
 	},
 	opts = { -- this can be an empty lua table - just showing below for clarity.
 		search = {}, -- if you add your own searches, they go here.

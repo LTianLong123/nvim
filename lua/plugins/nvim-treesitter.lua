@@ -26,6 +26,7 @@ return {
 			"python", --python语言
 			"r", --r语言
 			"rust", --rust语言
+            "scss",
 			"sql", --sql语言
 			"toml", --toml语言
 			"typescript", --ts语言

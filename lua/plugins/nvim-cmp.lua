@@ -13,8 +13,8 @@ return {
 		"rafamadriz/friendly-snippets", -- 通用代码片段
 		--'nvim-tree/nvim-web-devicons',  -- 图标
 		"onsails/lspkind.nvim", -- 图标补全
-        'hrsh7th/cmp-vsnip',  --vsnip
-        'hrsh7th/vim-vsnip'
+		"hrsh7th/cmp-vsnip", --vsnip
+		"hrsh7th/vim-vsnip",
 	},
 	event = "BufReadPost",
 	opts = {},
@@ -98,7 +98,23 @@ return {
 				["<C-b>"] = cmp.mapping.scroll_docs(-4),
 				["<C-f>"] = cmp.mapping.scroll_docs(4),
 				["<C-e>"] = cmp.mapping.abort(), -- 取消补全，esc也可以退出
-				["<CR>"] = cmp.mapping.confirm({ select = true }),
+				-- ["<CR>"] = cmp.mapping.confirm({ select = true }),
+				["<CR>"] = cmp.mapping(function(fallback)
+					if cmp.visible() then
+						-- 获取当前选中的条目
+						local entry = cmp.get_selected_entry()
+						if entry then
+							-- 有选中项：确认补全
+							cmp.confirm({ select = false })
+						else
+							-- 没有选中项：关闭补全菜单，然后执行 Enter 的原始功能（换行）
+							cmp.close()
+							fallback()
+						end
+					else
+						fallback()
+					end
+				end, { "i", "s" }),
 
 				["<Tab>"] = cmp.mapping(function(fallback)
 					if cmp.visible() then

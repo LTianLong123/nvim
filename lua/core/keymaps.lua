@@ -38,6 +38,8 @@ kp.set({ "n", "x" }, "ge", "g$", { desc = "[N/V] Move to the end of wrap line", 
 kp.set({ "n", "x" }, "U", "5k", { desc = "[N/V] Move to 5 Lines Above", silent = true }) -- 快速向上移动
 kp.set({ "n", "x" }, "D", "5j", { desc = "[N/V] Move to 5 Lines Below", silent = true }) -- 快速向下移动
 
+kp.set({ "n", "x" }, "<leader>vv", "<C-v>", { desc = "[N/V] Block Visual Mode", silent = true }) -- 块状选择
+
 -- 设置相对行号
 kp.set(
 	{ "n", "x" },
@@ -236,6 +238,9 @@ kp.set("n", "<leader>ct", "<Cmd>ColorizerToggle<CR>", { silent = true, desc = "[
 -- which-key
 kp.set("n", "<leader>kp", "<Cmd>WhichKey<CR>", { desc = "Which-Key", silent = true })
 
+-- lspconfig
+kp.set("n", "<leader>gd", "<Cmd>lua vim.lsp.buf.definition()<CR>", { desc = "[Lsp] Buf Definition", noremap = true, silent = true })
+
 --lspsaga
 kp.set("n", "<leader>lr", "<Cmd>Lspsaga rename<CR>", { desc = "[Lspsaga] Rename", silent = true }) -- 变量重命名
 kp.set("n", "<leader>lc", "<Cmd>Lspsaga code_action<CR>", { desc = "[Lspsaga] Code Action", silent = true }) -- 提供快速修改
@@ -337,3 +342,6 @@ kp.set("n", '<leader>nsl{', '^i{<Esc>$a}<Esc>', { desc = '[N-Surr] Add {} Surrou
 
 -- avante
 kp.set("n", "<leader>aam", "<Cmd>AvanteModels<CR>", { desc = "[Avante] Choose Models", silent = true })
+
+-- venv-select
+kp.set("n", "<leader>vf", "<cmd>VenvSelect<cr>", { desc = "[Venv] Find and Select", silent = true }) -- Open picker on keymap

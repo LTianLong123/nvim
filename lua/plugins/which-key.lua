@@ -9,6 +9,7 @@ return {
 			{ "<leader>d", mode = { "n", "v" } },
 			{ "<leader>f", mode = { "n", "v" } },
 			{ "<leader>g", mode = { "n", "v" } },
+			{ "z", mode = { "n", "v" } },
 		},
 		win = {
 			-- no_overlap = true

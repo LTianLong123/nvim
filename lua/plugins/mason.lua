@@ -72,6 +72,7 @@ return {
 			["rust-analyzer"] = {},
 			["vue-language-server"] = {},
 			tinymist = {},
+            qmlls = {}
 			--dcm = {},
 		}
 

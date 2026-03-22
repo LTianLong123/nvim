@@ -107,6 +107,10 @@ return {
 				["deepseek/deekseek-coder"] = {
 					__inherited_from = "openai",
                     api_key_name = "DEEPSEEK_API_KEY",
+                    -- sk-3182
+                    -- ad8e7efe4a97
+                    -- 9d86cd3a82f
+                    -- 4ce7f
                     endpoint = "https://api.deepseek.com",
 					model = "deepseek-coder",
 					display_name = "deepseek/deepseek-coder",

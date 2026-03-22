@@ -84,7 +84,7 @@ vim.lsp.config("html", {
 		configurationSection = { "html", "css", "javascript" },
 		embeddedLanguages = {
 			css = true,
-            html = true,
+			html = true,
 			javascript = true,
 		},
 		provideFormatter = true,
@@ -165,9 +165,13 @@ vim.lsp.config("pyright", {
 })
 
 vim.lsp.enable("vue_ls", {
-    cmd = { "vue-language-server", "--stdio" },
-    filetypes = { "vue" },
-    root_markers = { "package.json" }
+	cmd = { "vue-language-server", "--stdio" },
+	filetypes = { "vue" },
+	root_markers = { "package.json" },
+})
+
+vim.lsp.enable("qmlls", {
+	filetypes = { "qml" },
 })
 
 --vim.lsp.enable("clangd_cmp_nvim_lsp")
