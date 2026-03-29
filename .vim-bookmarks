@@ -1,0 +1,3 @@
+let l:bm_file_version = 1
+let l:bm_sessions = {'default': {'/home/ltianlong123/.config/nvim/lua/plugins/vim-bookmarks.lua': [{'sign_idx': 9500, 'line_nr': 15, 'content': '            vim.g.bookmark_show_warning = 0'},],}}
+let l:bm_current_session = 'default'

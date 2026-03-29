@@ -298,17 +298,17 @@ return {
 					},
 					{
 						position = "bottom",
-						size = 0.3,
+						size = 0.36,
 						elements = {
-							{ id = "repl", size = 0.3 },
-							{ id = "console", size = 0.7 },
+							{ id = "repl", size = 0.25 },
+							{ id = "console", size = 0.75 },
 						},
 					},
 				},
 			})
 
 			-- Custom breakpoint icons
-            --  | 
+			--  | 
 			vim.fn.sign_define(
 				"DapBreakpoint",
 				{ text = "", texthl = "DapBreakpoint", linehl = "", numhl = "DapBreakpoint" }

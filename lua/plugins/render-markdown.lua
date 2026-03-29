@@ -1,11 +1,11 @@
 -- markdown文本显示美化
 return {
 	"MeanderingProgrammer/render-markdown.nvim",
-    event = "BufReadPost",
+	ft = { "markdown", "Avante" },
+	-- event = "BufReadPost",
 	dependencies = {
 		"nvim-treesitter/nvim-treesitter",
-		--"echasnovski/mini.icons",
-        "nvim-tree/nvim-web-devicons"
+		"nvim-tree/nvim-web-devicons",
 	},
 	-- if you use the mini.nvim suite
 	-- dependencies = { 'nvim-treesitter/nvim-treesitter', 'echasnovski/mini.icons' }, -- if you use standalone mini plugins
@@ -75,7 +75,7 @@ return {
 			-- This enables hiding any added text on the line the cursor is on.
 			enabled = true,
 			-- Modes to disable anti conceal feature.
-			disabled_modes = { "n" },  --false
+			disabled_modes = { "n" }, --false
 			-- Number of lines above cursor to show.
 			above = 0,
 			-- Number of lines below cursor to show.
@@ -88,9 +88,9 @@ return {
 			ignore = {
 				code_background = true,
 				sign = true,
-                bullet = true, -- render bullet in insert mode
-                head_border = true,
-                head_background = true,
+				bullet = true, -- render bullet in insert mode
+				head_border = true,
+				head_background = true,
 			},
 		},
 		padding = {
@@ -151,7 +151,7 @@ return {
 			-- Turn on / off heading icon & background rendering.
 			enabled = true,
 			-- Additional modes to render headings.
-			render_modes = false,  --false
+			render_modes = false, --false
 			-- Turn on / off atx heading rendering.
 			atx = true,
 			-- Turn on / off setext heading rendering.
@@ -162,7 +162,7 @@ return {
 			-- Output is evaluated depending on the type.
 			-- | function | `value(context)`              |
 			-- | string[] | `cycle(value, context.level)` |
-			icons = { " 󰼏 ", " 󰎨 ", " 󰼑 ", " 󰎲 ", " 󰼓 ", " 󰎴 " },  --󰲡 󰲣 󰲥 󰲧 󰲩 󰲫 
+			icons = { " 󰼏 ", " 󰎨 ", " 󰼑 ", " 󰎲 ", " 󰼓 ", " 󰎴 " }, --󰲡 󰲣 󰲥 󰲧 󰲩 󰲫
 			-- Determines how icons fill the available space.
 			-- | right   | '#'s are concealed and icon is appended to right side                          |
 			-- | inline  | '#'s are concealed and icon is inlined on left side                            |
@@ -192,7 +192,7 @@ return {
 			min_width = 0,
 			-- Determines if a border is added above and below headings.
 			-- Can also be a list of booleans evaluated by `clamp(value, context.level)`.
-			border = true,  --false
+			border = true, --false
 			-- Always use virtual lines for heading borders instead of attempting to use empty lines.
 			border_virtual = false,
 			-- Highlight the start of the border using the foreground highlight.
@@ -256,7 +256,7 @@ return {
 			-- Additional modes to render code blocks.
 			render_modes = false,
 			-- Turn on / off any sign column related rendering.
-			sign = false,  --true
+			sign = false, --true
 			-- Determines how code blocks & inline code are rendered.
 			-- | none     | disables all rendering                                                    |
 			-- | normal   | highlight group to code blocks & inline code, adds padding to code blocks |
@@ -284,7 +284,7 @@ return {
 			-- Width of the code block background.
 			-- | block | width of the code block  |
 			-- | full  | full width of the window |
-			width = "block",  --full
+			width = "block", --full
 			-- Amount of margin to add to the left of code blocks.
 			-- If a float < 1 is provided it is treated as a percentage of available window space.
 			-- Margin available space is computed after accounting for padding.
@@ -296,13 +296,13 @@ return {
 			-- If a float < 1 is provided it is treated as a percentage of available window space.
 			right_pad = 1,
 			-- Minimum width to use for code blocks when width is 'block'.
-			min_width = 95,  --0
+			min_width = 95, --0
 			-- Determines how the top / bottom of code block are rendered.
 			-- | none  | do not render a border                               |
 			-- | thick | use the same highlight as the code body              |
 			-- | thin  | when lines are empty overlay the above & below icons |
 			-- | hide  | conceal lines unless language name or icon is added  |
-			border = "thin",  --hide
+			border = "thin", --hide
 			-- Used above code blocks to fill remaining space around language.
 			language_border = "█",
 			-- Added to the left of language.
@@ -330,7 +330,7 @@ return {
 			-- Highlight for language, used if icon provider does not have a value.
 			highlight_fallback = "RenderMarkdownCodeFallback",
 			-- Highlight for inline code.
-			highlight_inline = "RenderMarkdownCodeInfo",  --RenderMarkdownCodeInline
+			highlight_inline = "RenderMarkdownCodeInfo", --RenderMarkdownCodeInline
 		},
 		dash = {
 			-- Turn on / off thematic break rendering.
@@ -421,9 +421,9 @@ return {
 				-- Replaces '[ ]' of 'task_list_marker_unchecked'.
 				icon = "󰄱 ",
 				-- Highlight for the unchecked icon.
-				highlight = "RenderMarkdownChecked",  --RenderMarkdownUnchecked
+				highlight = "RenderMarkdownChecked", --RenderMarkdownUnchecked
 				-- Highlight for item associated with unchecked checkbox.
-				scope_highlight = "RenderMarkdownCodeFallback",  --nil
+				scope_highlight = "RenderMarkdownCodeFallback", --nil
 			},
 			checked = {
 				-- Replaces '[x]' of 'task_list_marker_checked'.
@@ -431,19 +431,24 @@ return {
 				-- Highlight for the checked icon.
 				highlight = "RenderMarkdownUnchecked",
 				-- Highlight for item associated with checked checkbox.
-				scope_highlight = "RenderMarkdownUnchecked",  --nil
+				scope_highlight = "RenderMarkdownUnchecked", --nil
 			},
-            -- Define custom checkbox states, more involved, not part of the markdown grammar.
-            -- As a result this requires neovim >= 0.10.0 since it relies on 'inline' extmarks.
-            -- The key is for healthcheck and to allow users to change its values, value type below.
-            -- | raw             | matched against the raw text of a 'shortcut_link'           |
-            -- | rendered        | replaces the 'raw' value when rendering                     |
-            -- | highlight       | highlight for the 'rendered' icon                           |
-            -- | scope_highlight | optional highlight for item associated with custom checkbox |
-            -- stylua: ignore   --scope_highlight = nil
-            custom = {
-                todo = { raw = '[-]', rendered = '󰥔 ', highlight = 'RenderMarkdownTodo', scope_highlight = "RenderMarkdownInfo" },
-            },
+			-- Define custom checkbox states, more involved, not part of the markdown grammar.
+			-- As a result this requires neovim >= 0.10.0 since it relies on 'inline' extmarks.
+			-- The key is for healthcheck and to allow users to change its values, value type below.
+			-- | raw             | matched against the raw text of a 'shortcut_link'           |
+			-- | rendered        | replaces the 'raw' value when rendering                     |
+			-- | highlight       | highlight for the 'rendered' icon                           |
+			-- | scope_highlight | optional highlight for item associated with custom checkbox |
+			-- stylua: ignore   --scope_highlight = nil
+			custom = {
+				todo = {
+					raw = "[-]",
+					rendered = "󰥔 ",
+					highlight = "RenderMarkdownTodo",
+					scope_highlight = "RenderMarkdownInfo",
+				},
+			},
 		},
 		quote = {
 			-- Turn on / off block quote & callout rendering.

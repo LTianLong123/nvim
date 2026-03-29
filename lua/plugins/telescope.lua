@@ -14,6 +14,15 @@ return {
     opts = {
         defaults = {
             winblend = 30, -- 浮动窗口半透明效果
+            file_ignore_patterns = {
+                '.git',
+                'lazy-lock.json',
+                'node_modules',
+                'yarn.lock',
+                'schema.gql',
+            },
+            dynamic_preview_title = true,
+            path_display = { 'smart' }
         },
         extensions = {
             fzf = {
@@ -23,8 +32,15 @@ return {
                 case_mode = "smart_case",
             },
         },
+        layout_config = {
+            horizontal = {
+                preview_cutoff = 100,
+                preview_width = 0.5
+            }
+        },
         pickers = {
             find_files = {
+                hidden = true,
                 theme = "ivy"
             }
         }

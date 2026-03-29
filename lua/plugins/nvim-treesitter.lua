@@ -1,7 +1,7 @@
 -- 代码识别与高亮
 return {
 	"nvim-treesitter/nvim-treesitter",
-	event = { "BufReadPost", "BufNewFile" },
+	event = "VeryLazy",
 	build = ":TSUpdate",
 	main = "nvim-treesitter.configs",
 	branch = "master",
@@ -26,7 +26,7 @@ return {
 			"python", --python语言
 			"r", --r语言
 			"rust", --rust语言
-            "scss",
+			"scss",
 			"sql", --sql语言
 			"toml", --toml语言
 			"typescript", --ts语言

@@ -91,6 +91,10 @@ kp.set("v", "J", ":m '>+1<CR>gv=gv", { desc = "[V] Move to Below", silent = true
 kp.set("v", "K", ":m '<-2<CR>gv=gv", { desc = "[V] Move to Up", silent = true })
 
 ------ 普通模式
+--- 跨行移动
+kp.set("n", "j", [[v:count?'j':'gj']], { desc = "[N] 自由下移一行，无视wrap", silent = true, noremap = true, expr = true })
+kp.set("n", "k", [[v:count?'k':'gk']], { desc = "[N] 自由上移一行，无视wrap", silent = true, noremap = true, expr = true })
+
 --- 新增窗口
 kp.set("n", "<leader>sv", "<C-w>v", { desc = "[N] Open Below Window", silent = true })
 kp.set("n", "<leader>sh", "<C-w>s", { desc = "[N] Open Up Window", silent = true })
@@ -204,12 +208,12 @@ kp.set({ "n", "i", "v" }, "<leader>ks", "<Cmd>ShowkeysToggle<CR>", { desc = "Sho
 kp.set("n", "<leader>mf", "<Cmd>lua MiniFiles.open()<CR>", { silent = true, desc = "Open MiniFiles" })
 
 -- markdown-preview
-kp.set(
-	"n",
-	"<leader>mp",
-	"<Cmd>MarkdownPreviewToggle<CR>",
-	{ desc = "Open Markdown Preview in Webviewer", silent = true }
-)
+-- kp.set(
+-- 	"n",
+-- 	"<leader>mP",
+-- 	"<Cmd>MarkdownPreviewToggle<CR>",
+-- 	{ desc = "[MDPreview] Open MD File Preview in Webviewer", silent = true }
+-- )
 
 -- open keymaps.lua
 kp.set(
@@ -239,7 +243,12 @@ kp.set("n", "<leader>ct", "<Cmd>ColorizerToggle<CR>", { silent = true, desc = "[
 kp.set("n", "<leader>kp", "<Cmd>WhichKey<CR>", { desc = "Which-Key", silent = true })
 
 -- lspconfig
-kp.set("n", "<leader>gd", "<Cmd>lua vim.lsp.buf.definition()<CR>", { desc = "[Lsp] Buf Definition", noremap = true, silent = true })
+kp.set(
+	"n",
+	"<leader>gd",
+	"<Cmd>lua vim.lsp.buf.definition()<CR>",
+	{ desc = "[Lsp] Buf Definition", noremap = true, silent = true }
+)
 
 --lspsaga
 kp.set("n", "<leader>lr", "<Cmd>Lspsaga rename<CR>", { desc = "[Lspsaga] Rename", silent = true }) -- 变量重命名
@@ -329,16 +338,16 @@ kp.set(
 -- nvim-surround
 kp.set("n", '<leader>nsw"', 'Bi"<Esc>Ea"<Esc>', { desc = '[N-Surr] Add "" Surround Word', silent = true })
 kp.set("n", "<leader>nsw'", "Bi'<Esc>Ea'<Esc>", { desc = "[N-Surr] Add '' Surround Word", silent = true })
-kp.set("n", "<leader>nsw<", "Bi<<Esc>Ea><Esc>", { desc = '[N-Surr] Add <> Surround Word', silent = true })
-kp.set("n", '<leader>nsw(', 'Bi(<Esc>Ea)<Esc>', { desc = '[N-Surr] Add () Surround Word', silent = true })
-kp.set("n", '<leader>nsw[', 'Bi[<Esc>Ea]<Esc>', { desc = '[N-Surr] Add [] Surround Word', silent = true })
-kp.set("n", '<leader>nsw{', 'Bi{<Esc>Ea}<Esc>', { desc = '[N-Surr] Add {} Surround Word', silent = true })
+kp.set("n", "<leader>nsw<", "Bi<<Esc>Ea><Esc>", { desc = "[N-Surr] Add <> Surround Word", silent = true })
+kp.set("n", "<leader>nsw(", "Bi(<Esc>Ea)<Esc>", { desc = "[N-Surr] Add () Surround Word", silent = true })
+kp.set("n", "<leader>nsw[", "Bi[<Esc>Ea]<Esc>", { desc = "[N-Surr] Add [] Surround Word", silent = true })
+kp.set("n", "<leader>nsw{", "Bi{<Esc>Ea}<Esc>", { desc = "[N-Surr] Add {} Surround Word", silent = true })
 kp.set("n", '<leader>nsl"', '^i"<Esc>$a"<Esc>', { desc = '[N-Surr] Add "" Surround Line', silent = true })
 kp.set("n", "<leader>nsl'", "^i'<Esc>$a'<Esc>", { desc = "[N-Surr] Add '' Surround Line", silent = true })
-kp.set("n", "<leader>nsl<", "^i<<Esc>$a><Esc>", { desc = '[N-Surr] Add <> Surround Line', silent = true })
-kp.set("n", '<leader>nsl(', '^i(<Esc>$a)<Esc>', { desc = '[N-Surr] Add () Surround Line', silent = true })
-kp.set("n", '<leader>nsl[', '^i[<Esc>$a]<Esc>', { desc = '[N-Surr] Add [] Surround Line', silent = true })
-kp.set("n", '<leader>nsl{', '^i{<Esc>$a}<Esc>', { desc = '[N-Surr] Add {} Surround Line', silent = true })
+kp.set("n", "<leader>nsl<", "^i<<Esc>$a><Esc>", { desc = "[N-Surr] Add <> Surround Line", silent = true })
+kp.set("n", "<leader>nsl(", "^i(<Esc>$a)<Esc>", { desc = "[N-Surr] Add () Surround Line", silent = true })
+kp.set("n", "<leader>nsl[", "^i[<Esc>$a]<Esc>", { desc = "[N-Surr] Add [] Surround Line", silent = true })
+kp.set("n", "<leader>nsl{", "^i{<Esc>$a}<Esc>", { desc = "[N-Surr] Add {} Surround Line", silent = true })
 
 -- avante
 kp.set("n", "<leader>aam", "<Cmd>AvanteModels<CR>", { desc = "[Avante] Choose Models", silent = true })

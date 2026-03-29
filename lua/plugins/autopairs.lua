@@ -18,25 +18,24 @@ return {
 			-- 输入 $$ 自动配对 $$$$
 			Rule("$$", "$$", { "tex", "latex", "markdown" }):with_pair(function(opts)
 				--return opts.prev_char:match("%$") == nil
-                return true
+				return true
 			end),
 
-            Rule("*", "*", { "markdown" }):with_pair(function(opts)
-                return true
-            end),
+			Rule("*", "*", { "markdown" }):with_pair(function(opts)
+				return true
+			end),
 
-            Rule("==", "==", { "markdown" }):with_pair(function(opts)
-                return true
-            end),
+			Rule("==", "==", { "markdown" }):with_pair(function(opts)
+				return true
+			end),
 
-            Rule("~~", "~~", { "markdown" }):with_pair(function(opts)
-                return true
-            end),
+			Rule("~~", "~~", { "markdown" }):with_pair(function(opts)
+				return true
+			end),
 
-            Rule("```", "```", { "markdown" }):with_pair(function(opts)
-                return true
-            end),
-
+			Rule("```", "```", { "markdown" }):with_pair(function(opts)
+				return true
+			end),
 
 			-- 输入 | 自动配对 ||
 			Rule("|", "|", { "rust", "python" }):with_move(function(opts)
@@ -44,11 +43,16 @@ return {
 			end),
 
 			-- 输入 < 自动补全 <>
-			Rule("<", ">", { "lua", "java", "markdown", "javascript", "html", "css" }):with_move(
-				function(opts)
-					return true
-				end
-			),
+			Rule("<", ">", {
+				"lua",
+				"java",
+				"markdown",
+				"javascript",
+				"html",
+				"css",
+			}):with_move(function(opts)
+				return true
+			end),
 
 			-- 1. 输入 / 自动补全 //
 			Rule("/*", "*/", { "c", "cpp", "java", "json" }):with_pair(function(opts)

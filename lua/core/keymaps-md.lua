@@ -2,6 +2,9 @@
 vim.api.nvim_create_autocmd("FileType", {
 	pattern = "markdown",
 	callback = function()
+        -- =============================================== 插件 ========================================================
+        vim.keymap.set("n","<leader>mP","<Cmd>MarkdownPreviewToggle<CR>",{ desc = "[MDPreview] Open MD File Preview in Webviewer", silent = true })
+        -- =============================================================================================================
         -- 标题
 		vim.keymap.set("n", "<leader>it1", "i# <++><ESC>", { buffer = true, noremap = true, desc = "Insert Title一级" })
         --vim.keymap.set("i", "<C-i>t1", "# <++>", { buffer = true, noremap = true, desc = "Insert Title一级" })

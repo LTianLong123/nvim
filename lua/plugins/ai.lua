@@ -46,7 +46,8 @@ return {
 	},
 	{
 		"yetone/avante.nvim",
-		event = "VeryLazy",
+		-- event = "VeryLazy",
+		event = "BufReadPost",
 		-- lazy = false,
 		version = false, -- 设置为 false 以获取最新功能
 		build = "make", -- 编译 Rust 组件
@@ -56,62 +57,20 @@ return {
 			"nvim-lua/plenary.nvim",
 			"MunifTanjim/nui.nvim",
 			"nvim-tree/nvim-web-devicons",
-			-- 可选：图片粘贴支持
-			-- {
-			-- 	"HakonHarnes/img-clip.nvim",
-			-- 	event = "VeryLazy",
-			-- 	opts = {
-			-- 		default = {
-			-- 			embed_image_as_base64 = false,
-			-- 			prompt_for_file_name = false,
-			-- 			drag_and_drop = { insert_mode = true },
-			-- 		},
-			-- 	},
-			-- },
-			-- 可选：Markdown 渲染
-			{
-				"MeanderingProgrammer/render-markdown.nvim",
-				opts = { file_types = { "markdown", "Avante" } },
-				ft = { "markdown", "Avante" },
-			},
 		},
 		opts = {
-			-- provider = "ollama",
-			-- providers = {
-			-- 	ollama = {
-			-- 		__inherited_from = "openai", -- 继承 OpenAI 配置格式
-			-- 		api_key_name = "", -- Ollama 不需要 API key
-			-- 		endpoint = "http://127.0.0.1:11434/v1", -- 注意 /v1 后缀
-			-- 		model = "qwen2.5-coder:3b", -- qwen2.5-coder:3b ; qwen2.5-coder:1.5b
-			-- 		disable_tools = false, -- Qwen3 支持工具调用，设为 true 如果出错
-			-- 		timeout = 60000, -- 本地模型可能需要更长时间
-			-- 		extra_request_body = {
-			-- 			temperature = 0.7,
-			-- 			max_tokens = 4096,
-			-- 		},
-			-- 	},
-			-- },
 			-- deepseek api
-			--provider = "deepseek",
-			-- providers = {
-			-- 	deepseek = {
-			-- 		__inherited_from = "openai",
-			-- 		api_key_name = "DEEPSEEK_API_KEY",
-			-- 		endpoint = "https://api.deepseek.com",
-			-- 		model = "deepseek-coder",
-			-- 		max_tokens = 8192,
-			-- 	},
-			-- },
+			provider = "deepseek",
 			-- 定义所有可用模型
 			providers = {
 				["deepseek/deekseek-coder"] = {
 					__inherited_from = "openai",
-                    api_key_name = "DEEPSEEK_API_KEY",
-                    -- sk-3182
-                    -- ad8e7efe4a97
-                    -- 9d86cd3a82f
-                    -- 4ce7f
-                    endpoint = "https://api.deepseek.com",
+					api_key_name = "DEEPSEEK_API_KEY",
+					-- sk-3182
+					-- ad8e7efe4a97
+					-- 9d86cd3a82f
+					-- 4ce7f
+					endpoint = "https://api.deepseek.com",
 					model = "deepseek-coder",
 					display_name = "deepseek/deepseek-coder",
 				},

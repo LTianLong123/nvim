@@ -2,7 +2,7 @@
 return {
 	"nvim-lualine/lualine.nvim",
 	dependencies = { "nvim-tree/nvim-web-devicons" },
-	--event = { "BufReadPost", "BufNewFile" },
+	event = "VeryLazy",
 	opts = function()
 		-- 根据环境动态设置主题
 		-- neivide: github_dark_default; duskfox
@@ -31,11 +31,11 @@ return {
 					"progress",
 				},
 				lualine_z = {
-                    -- 自定义时间
+					-- 自定义时间
 					-- function()
 					-- 	return os.date(" %H:%M")
 					-- end,
-                    "%L:%l:%c",
+					"%L:%l:%c",
 				},
 			},
 		}

@@ -12,8 +12,22 @@ return {
 				},
 			},
 		},
+		diagnostics = {
+			enable = true,
+			show_on_dirs = true,
+			icons = {
+				hint = "",
+				info = "",
+				warning = "",
+				error = "",
+			},
+		},
 		filters = {
 			dotfiles = true,
+			custom = { "^.git$" },
+		},
+		git = {
+			enable = true,
 		},
 		renderer = {
 			group_empty = true,
@@ -28,6 +42,10 @@ return {
 		},
 		sort = {
 			sorter = "case_sensitive",
+		},
+		update_focused_file = {
+			enable = true,
+			update_cwd = true,
 		},
 		view = {
 			side = "left",

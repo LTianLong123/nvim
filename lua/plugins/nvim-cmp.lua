@@ -16,7 +16,8 @@ return {
 		"hrsh7th/cmp-vsnip", --vsnip
 		"hrsh7th/vim-vsnip",
 	},
-	event = "BufReadPost",
+	--event = "BufReadPost",
+	event = "InsertEnter",
 	opts = {},
 	config = function()
 		local cmp_status_ok, cmp = pcall(require, "cmp")

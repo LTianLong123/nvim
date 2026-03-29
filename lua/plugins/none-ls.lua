@@ -4,8 +4,8 @@ return {
 	dependencies = {
 		"nvim-lua/plenary.nvim",
 	},
-	event = "VeryLazy",
-	--event = "InsertEnter",
+	-- event = "VeryLazy",
+	ft = { "markdown", "jsonc" },
 	config = function()
 		-- 在 config 函数内添加：
 		--vim.env.PATH = "D:\\SOFTWARE\\Python3.13.3\\Scripts;" .. vim.env.PATH  -- 替换为你的 Python 路径
@@ -62,7 +62,7 @@ return {
 						"typescriptreact",
 						"markdown",
 						"json",
-                        "jsonc"
+						"jsonc",
 					},
 					extra_args = { "--prose-wrap", "always" }, -- 对 Markdown 自动换行
 				}),

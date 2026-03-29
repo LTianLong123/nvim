@@ -1,8 +1,8 @@
 -- lsp应用
 return {
 	"nvimdev/lspsaga.nvim",
-	--cmd = "Lspsaga",
-    event = "VeryLazy",
+	--event = "VeryLazy",
+	event = "LspAttach",
 	opts = {
 		finder = {
 			keys = {
