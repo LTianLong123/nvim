@@ -12,8 +12,3 @@ require("core.floaterm")
 
 --- config文件
 require("config.plug-setup")
-
--- 加载lsp文件内容
-vim.cmd("runtime! lsp/*.lua")
-
-

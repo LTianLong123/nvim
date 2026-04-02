@@ -92,8 +92,18 @@ kp.set("v", "K", ":m '<-2<CR>gv=gv", { desc = "[V] Move to Up", silent = true })
 
 ------ 普通模式
 --- 跨行移动
-kp.set("n", "j", [[v:count?'j':'gj']], { desc = "[N] 自由下移一行，无视wrap", silent = true, noremap = true, expr = true })
-kp.set("n", "k", [[v:count?'k':'gk']], { desc = "[N] 自由上移一行，无视wrap", silent = true, noremap = true, expr = true })
+kp.set(
+	"n",
+	"j",
+	[[v:count?'j':'gj']],
+	{ desc = "[N] 自由下移一行，无视wrap", silent = true, noremap = true, expr = true }
+)
+kp.set(
+	"n",
+	"k",
+	[[v:count?'k':'gk']],
+	{ desc = "[N] 自由上移一行，无视wrap", silent = true, noremap = true, expr = true }
+)
 
 --- 新增窗口
 kp.set("n", "<leader>sv", "<C-w>v", { desc = "[N] Open Below Window", silent = true })
@@ -177,25 +187,27 @@ kp.set(
 
 -- 终端设置
 kp.set(
-	{ "n", "i" },
-	"<A-->",
+	{ "n", "x" },
+	-- "<A-->",
+	"<leader>th",
 	"<Cmd>exe winheight(0)/3.'split' | term<CR>",
 	{ silent = true, desc = "[Term] Open Bottom Terminal" }
 )
 kp.set(
-	{ "n", "i" },
-	"<A-\\>",
+	{ "n", "x" },
+	-- "<A-\\>",
+	"<leader>tv",
 	"<Cmd>exe winheight(0)/2.'vsplit' | term<CR>",
 	{ silent = true, desc = "[Term] Open Right Side Terminal" }
 )
 kp.set(
-	{ "n", "i" },
+	{ "n", "x" },
 	"<F7>",
 	"<Cmd>exe winheight(0)/3.'split' | term python %<CR>",
 	{ silent = true, desc = "[Term] Run Python File in Bottom Terminal" }
 )
 kp.set(
-	{ "n", "i" },
+	{ "n", "x" },
 	"<F5>",
 	"<Cmd>exe winheight(0)/2.'vsplit' | term python %<CR>",
 	{ silent = true, desc = "[Term] Run Python File in Right Side Terminal" }
@@ -235,9 +247,6 @@ kp.set(
 kp.set("n", "<leader>ca", "<Cmd>ColorizerAttachToBuffer<CR>", { silent = true, desc = "[Colorizer] Open" })
 kp.set("n", "<leader>cd", "<Cmd>ColorizerDetachFromBuffer<CR>", { silent = true, desc = "[Colorizer] Stop" })
 kp.set("n", "<leader>ct", "<Cmd>ColorizerToggle<CR>", { silent = true, desc = "[Colorizer] Toggle" })
-
--- nvim-dap
---kp.set('n', '<leader>du', dapui.toggle, {desc = 'DAP: Toggle UI'})
 
 -- which-key
 kp.set("n", "<leader>kp", "<Cmd>WhichKey<CR>", { desc = "Which-Key", silent = true })
@@ -354,3 +363,6 @@ kp.set("n", "<leader>aam", "<Cmd>AvanteModels<CR>", { desc = "[Avante] Choose Mo
 
 -- venv-select
 kp.set("n", "<leader>vf", "<cmd>VenvSelect<cr>", { desc = "[Venv] Find and Select", silent = true }) -- Open picker on keymap
+
+-- nvim-scrollbar
+kp.set("n", "<leader>sco", "<cmd>ScrollbarToggle<cr>", { desc = "[Scrollbar] Toggle", silent = true })

@@ -1,6 +1,7 @@
 -- 代码调试
 return {
 	{
+		-- 调试核心功能
 		"mfussenegger/nvim-dap",
 		--event = "VeryLazy",
 		lazy = true,
@@ -240,6 +241,7 @@ return {
 		end,
 	},
 	{
+		-- 调试界面
 		"rcarriga/nvim-dap-ui",
 		--event = "VeryLazy",
 		lazy = true,

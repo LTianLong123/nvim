@@ -1,4 +1,5 @@
 return {
+	-- typescript开发工具
 	"pmizio/typescript-tools.nvim",
 	ft = { "css", "html", "javascript", "typescript", "javascriptreact", "typescriptreact", "yaml" },
 	dependencies = { "nvim-lua/plenary.nvim", "neovim/nvim-lspconfig" },

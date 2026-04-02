@@ -1,5 +1,5 @@
--- 识别python虚拟环境
 return {
+	-- 识别python虚拟环境
 	"linux-cultist/venv-selector.nvim",
 	dependencies = {
 		"neovim/nvim-lspconfig",

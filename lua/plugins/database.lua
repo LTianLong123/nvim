@@ -1,11 +1,11 @@
 return {
 	{
+		-- sql 数据库核心功能
 		"tpope/vim-dadbod",
 		dependencies = {
 			"kristijanhusak/vim-dadbod-ui",
 			"kristijanhusak/vim-dadbod-completion",
 		},
-		--event = { "BufReadPost", "BufNewFile" }, -- Also load if opening SQL files
 		ft = { "sql", "mysql", "plsql", "sqlite" }, -- Especially relevant for .sql files
 		cmd = {
 			"DBUI",
@@ -15,6 +15,7 @@ return {
 		},
 	},
 	{
+		-- sql数据库查询核心
 		"kristijanhusak/vim-dadbod-ui",
 		dependencies = {
 			{ "tpope/vim-dadbod", lazy = true },
@@ -34,9 +35,9 @@ return {
 		end,
 	},
 	{
+		-- sql查询语言补全
 		"kristijanhusak/vim-dadbod-completion",
 		ft = { "sql", "mysql", "plsql", "sqlite" },
-		--lazy = true,
 		cmd = {
 			"DBUI",
 			"DBUIToggle",

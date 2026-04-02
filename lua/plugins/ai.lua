@@ -1,6 +1,7 @@
 -- AI相关插件
 return {
 	{
+		-- 临时小型ai工具
 		"Kurama622/llm.nvim",
 		dependencies = { "nvim-lua/plenary.nvim", "MunifTanjim/nui.nvim" },
 		cmd = { "LLMSessionToggle", "LLMSelectedTextHandler", "LLMAppHandler" },
@@ -45,10 +46,24 @@ return {
 		},
 	},
 	{
+		-- vibe coding工具
 		"yetone/avante.nvim",
-		-- event = "VeryLazy",
-		event = "BufReadPost",
-		-- lazy = false,
+		ft = {
+			"c",
+			"cpp",
+			"css",
+			"dart",
+			"html",
+			"java",
+			"javascript",
+			"javascriptreact",
+			-- "lua",
+			"python",
+			"typescript",
+			"typescriptreact",
+			"vue",
+		},
+		-- event = "BufReadPost",
 		version = false, -- 设置为 false 以获取最新功能
 		build = "make", -- 编译 Rust 组件
 		dependencies = {
