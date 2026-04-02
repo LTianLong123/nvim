@@ -227,6 +227,37 @@ return {
 		end,
 	},
 	{
+		"rebelot/kanagawa.nvim",
+		lazy = true,
+		opts = {
+			compile = false, -- enable compiling the colorscheme
+			undercurl = true, -- enable undercurls
+			commentStyle = { italic = true },
+			functionStyle = {},
+			keywordStyle = { italic = true },
+			statementStyle = { bold = true },
+			typeStyle = {},
+			transparent = false, -- do not set background color
+			dimInactive = false, -- dim inactive window `:h hl-NormalNC`
+			terminalColors = true, -- define vim.g.terminal_color_{0,17}
+			colors = { -- add/modify theme and palette colors
+				palette = {},
+				theme = { wave = {}, lotus = {}, dragon = {}, all = {} },
+			},
+			-- overrides = function(colors) -- add/modify highlights
+			-- 	return {}
+			-- end,
+			theme = "wave", -- Load "wave" theme
+			background = { -- map the value of 'background' option to a theme
+				dark = "wave", -- try "dragon" !
+				light = "lotus",
+			},
+		},
+		config = function(opts)
+			require("kanagawa").setup(opts)
+		end,
+	},
+	{
 		-- nightfox颜色主题
 		"EdenEast/nightfox.nvim",
 		lazy = true,
@@ -274,6 +305,23 @@ return {
 		},
 		config = function(_, opts)
 			require("nightfox").setup(opts)
+		end,
+	},
+	{
+		-- night owl 颜色主题
+		"oxfist/night-owl.nvim",
+		lazy = true, -- make sure we load this during startup if it is your main colorscheme
+		priority = 1000, -- make sure to load this before all the other start plugins
+		opts = {
+			bold = true,
+			italics = true,
+			underline = true,
+			undercurl = true,
+			transparent_background = false,
+		},
+		config = function(opts)
+			require("night-owl").setup(opts)
+			vim.cmd.colorscheme("night-owl")
 		end,
 	},
 	{
@@ -383,6 +431,73 @@ return {
 		end,
 	},
 	{
+		-- nord 颜色主题
+		"AlexvZyl/nordic.nvim",
+		lazy = true,
+		priority = 1000,
+		opts = {
+			-- Enable bold keywords.
+			bold_keywords = false,
+			-- Enable italic comments.
+			italic_comments = true,
+			-- Enable editor background transparency.
+			transparent = {
+				-- Enable transparent background.
+				bg = false,
+				-- Enable transparent background for floating windows.
+				float = false,
+			},
+			-- Enable brighter float border.
+			bright_border = false,
+			-- Reduce the overall amount of blue in the theme (diverges from base Nord).
+			reduced_blue = true,
+			-- Swap the dark background with the normal one.
+			swap_backgrounds = false,
+			-- Cursorline options.
+			cursorline = {
+				-- Bold font in cursorline.
+				bold = false,
+				-- Bold cursorline number.
+				bold_number = true,
+				-- Available styles: 'dark', 'light'.
+				theme = "dark",
+				-- Blending the cursorline bg with the buffer bg.
+				blend = 0.85,
+			},
+			-- Visual selection options.
+			visual = {
+				-- Bold font in visual selection.
+				bold = false,
+				-- Bold visual selection number.
+				bold_number = true,
+				-- Available styles: 'dark', 'light'.
+				theme = "dark",
+				-- Blending the visual selection bg with the buffer bg.
+				blend = 0.85,
+			},
+			noice = {
+				-- Available styles: `classic`, `flat`.
+				style = "classic",
+			},
+			telescope = {
+				-- Available styles: `classic`, `flat`.
+				style = "flat",
+			},
+			leap = {
+				-- Dims the backdrop when using leap.
+				dim_backdrop = false,
+			},
+			ts_context = {
+				-- Enables dark background for treesitter-context window
+				dark_background = true,
+			},
+		},
+		config = function(opts)
+			-- require("nordic").load()
+			require("nordic").setup(opts)
+		end,
+	},
+	{
 		-- onenord颜色主题
 		"rmehri01/onenord.nvim",
 		lazy = true,
@@ -403,7 +518,7 @@ return {
 			disable = {
 				background = false, -- Disable setting the background color
 				float_background = false, -- Disable setting the background color for floating windows
-				cursorline = true, -- Disable the cursorline
+				cursorline = false, -- Disable the cursorline
 				eob_lines = true, -- Hide the end-of-buffer lines
 			},
 			-- Inverse highlight for different groups
@@ -418,86 +533,34 @@ return {
 		end,
 	},
 	{
-		-- rose-pine颜色主题
-		"rose-pine/neovim",
-		name = "rose-pine",
+		-- solarized osaka 颜色主题
+		"craftzdog/solarized-osaka.nvim",
 		lazy = true,
-		evtn = "ColorScheme",
+		priority = 1000,
 		opts = {
-			variant = "main", -- auto, main, moon, or dawn
-			dark_variant = "main", -- main, moon, or dawn
-			dim_inactive_windows = false,
-			extend_background_behind_borders = true,
-			enable = {
-				terminal = true,
-				legacy_highlights = true, -- Improve compatibility for previous versions of Neovim
-				migrations = true, -- Handle deprecated options automatically
-			},
+			-- your configuration comes here
+			-- or leave it empty to use the default settings
+			transparent = true, -- Enable this to disable setting the background color
+			terminal_colors = true, -- Configure the colors used when opening a `:terminal` in [Neovim](https://github.com/neovim/neovim)
 			styles = {
-				bold = true,
-				italic = true,
-				transparency = true,
+				-- Style to be applied to different syntax groups
+				-- Value is any valid attr-list value for `:help nvim_set_hl`
+				comments = { italic = true },
+				keywords = { italic = true },
+				functions = {},
+				variables = {},
+				-- Background styles. Can be "dark", "transparent" or "normal"
+				sidebars = "dark", -- style for sidebars, see below
+				floats = "dark", -- style for floating windows
 			},
-			groups = {
-				border = "muted",
-				link = "iris",
-				panel = "surface",
-
-				error = "love",
-				hint = "iris",
-				info = "foam",
-				note = "pine",
-				todo = "rose",
-				warn = "gold",
-
-				git_add = "foam",
-				git_change = "rose",
-				git_delete = "love",
-				git_dirty = "rose",
-				git_ignore = "muted",
-				git_merge = "iris",
-				git_rename = "pine",
-				git_stage = "iris",
-				git_text = "rose",
-				git_untracked = "subtle",
-
-				h1 = "iris",
-				h2 = "foam",
-				h3 = "rose",
-				h4 = "gold",
-				h5 = "pine",
-				h6 = "foam",
-			},
-			palette = {
-				-- Override the builtin palette per variant
-				-- moon = {
-				--     base = '#18191a',
-				--     overlay = '#363738',
-				-- },
-			},
-			-- NOTE: Highlight groups are extended (merged) by default. Disable this
-			-- per group via `inherit = false`
-			highlight_groups = {
-				-- Comment = { fg = "foam" },
-				-- StatusLine = { fg = "love", bg = "love", blend = 15 },
-				-- VertSplit = { fg = "muted", bg = "muted" },
-				-- Visual = { fg = "base", bg = "text", inherit = false },
-			},
-			--before_highlight = function(group, highlight, palette)
-			-- Disable all undercurls
-			-- if highlight.undercurl then
-			--     highlight.undercurl = false
-			-- end
-			--
-			-- Change palette colour
-			-- if highlight.fg == palette.pine then
-			--     highlight.fg = palette.foam
-			-- end
-			--end,
+			sidebars = { "qf", "help" }, -- Set a darker background on sidebar-like windows. For example: `["qf", "vista_kind", "terminal", "packer"]`
+			day_brightness = 0.3, -- Adjusts the brightness of the colors of the **Day** style. Number between 0 and 1, from dull to vibrant colors
+			hide_inactive_statusline = false, -- Enabling this option, will hide inactive statuslines and replace them with a thin border instead. Should work with the standard **StatusLine** and **LuaLine**.
+			dim_inactive = false, -- dims inactive windows
+			lualine_bold = false, -- When `true`, section headers in the lualine theme will be bold
 		},
-		config = function(_, opts)
-			require("rose-pine").setup(opts)
-			--vim.cmd("colorscheme rose-pine")
+		config = function(opts)
+			require("solarized-osaka").setup(opts)
 		end,
 	},
 }
