@@ -23,10 +23,7 @@ return {
 			-- require('dap.ext.vscode').load_launchjs(vim.fn.expand '~' .. '/dotfiles/.config/vscode/launch.json', { cppdbg = { 'python', 'qmt' } })
 
 			-- NOTE: configure adapters
-			dap.adapters.codelldb = {
-				type = "executable",
-				command = "codelldb", -- or if not in $PATH: "/absolute/path/to/codelldb"
-			}
+			--
 			dap.adapters.cppdbg = {
 				id = "cppdbg",
 				type = "executable",
@@ -39,56 +36,35 @@ return {
 				args = { "--interpreter=dap", "--eval-command", "set print pretty on" },
 			}
 
-			dap.adapters.cudagdb = {
-				type = "executable",
-				command = "cuda-gdb",
-			}
-
 			-- NOTE: filetype configurations
-			dap.configurations.cuda = {
-				{
-					name = "Launch (cuda-gdb)",
-					type = "cudagdb",
-					request = "launch",
-					program = function()
-						return vim.fn.input("Path to executable: ", vim.fn.getcwd() .. "/", "file")
-					end,
-					cwd = "${workspaceFolder}",
-					stopOnEntry = false,
-				},
-				{
-					name = "Launch (gdb)",
-					type = "cppdbg",
-					MIMode = "gdb",
-					request = "launch",
-					miDebuggerPath = "/usr/bin/gdb",
-					program = function()
-						return vim.fn.input("Path to executable: ", vim.fn.getcwd() .. "/", "file")
-					end,
-					cwd = "${workspaceFolder}",
-					setupCommands = {
-						{
-							description = "Enable pretty-printing for gdb",
-							ignoreFailures = true,
-							text = "-enable-pretty-printing",
-						},
-					},
-					stopAtBeginningOfMainSubprogram = false,
-				},
-			}
+			--
 			dap.configurations.cpp = dap.configurations.cpp or {}
+			dap.configurations.c = dap.configurations.c or {}
 
-			vim.list_extend(dap.configurations.cpp, {
+			vim.list_extend(dap.configurations.c, {
 				{
-					name = "Launch (codelldb)",
-					type = "codelldb",
+					name = "Launch file", -- 配置名称，在调试时会看到
+					type = "cppdbg",
+					request = "launch",
+					-- program 是必需项。这里配置为一个函数，每次调试前都会询问可执行文件的路径
+					program = function()
+						return vim.fn.input("Path to executable: ", vim.fn.getcwd() .. "/", "file")
+					end,
+					cwd = "${workspaceFolder}", -- 调试器的工作目录
+					stopAtEntry = true, -- 是否在 main 函数入口自动停下
+				},
+				{
+					name = "Launch",
+					type = "gdb",
 					request = "launch",
 					program = function()
 						return vim.fn.input("Path to executable: ", vim.fn.getcwd() .. "/", "file")
 					end,
 					cwd = "${workspaceFolder}",
-					stopOnEntry = false,
+					stopAtEntry = true,
 				},
+			})
+			vim.list_extend(dap.configurations.cpp, {
 				{
 					name = "Launch (gdb)",
 					type = "cppdbg",

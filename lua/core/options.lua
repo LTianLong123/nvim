@@ -13,7 +13,7 @@ opt.backspace = { "start", "eol", "indent" }
 
 -- 文件编码
 vim.g.encoding = "UTF-8" -- vim内部使用编码
-opt.fileencoding = "UTF-8" -- 文件默认保存编码
+opt.fileencodings = { "UTF-8", "cp936" } -- 文件默认保存编码
 vim.scriptencoding = "UTF-8"
 
 --- 侧边栏
@@ -44,12 +44,20 @@ opt.autowrite = true
 
 -- 延迟与交互
 opt.updatetime = 100
+opt.timeoutlen = 200
+opt.ttimeoutlen = 0
 
 -- 备份与持久化undo
 opt.backup = false --禁用备份文件
 opt.writebackup = false --禁止写入时备份
 opt.swapfile = false --禁用交换文件
 opt.undofile = true --启用持久化Undo
+-- undo记录文件路径
+local undodir = vim.fn.expand("~/.nvim-undodir")
+if vim.fn.isdirectory(undodir) == 0 then
+	vim.fn.mkdir(undodir, "p")
+end
+opt.undodir = undodir
 
 --- 行包裹
 opt.wrap = true -- true
@@ -73,9 +81,11 @@ opt.mouse:append("a")
 --- 底边操作显示栏
 opt.showcmd = false --true
 opt.wildmenu = true
+opt.wildmode = "longest:full,full"
 opt.cmdheight = 0
 opt.laststatus = 3
 opt.showmode = false -- 不显示模式
+opt.showmatch = true -- 高亮显示括号
 opt.inccommand = "split"
 
 --- 剪贴板
@@ -89,9 +99,13 @@ opt.ruler = true
 
 --- 其他设置
 opt.list = false --不显示不可见字符
+opt.hidden = true -- 允许隐藏buffer
+opt.errorbells = true -- 不需要报错声音
+opt.redrawtime = 10000
+opt.maxmempattern = 20000 -- increase max memory
 
 -- 光标滚动显示行数和列数
-opt.scrolloff = 12
+opt.scrolloff = 10
 opt.sidescrolloff = 12
 
 opt.conceallevel = 2
@@ -122,6 +136,8 @@ opt.path:append({ "**" })
 opt.wildignore:append({ "*/.git/*" })
 
 vim.g.editorconfig = true
+
+opt.modifiable = true -- 允许缓冲区编辑
 
 -- 自定义主题
 --

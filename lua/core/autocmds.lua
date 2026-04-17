@@ -11,11 +11,20 @@ vim.api.nvim_create_autocmd({ "TermOpen", "WinEnter" }, {
 	end,
 })
 -- Highlight when yank
-vim.api.nvim_create_autocmd('TextYankPost', {
-    callback = function ()
-        vim.highlight.on_yank({
-            higroup="IncSearch",
-            timeout=300
-        })
-    end
+vim.api.nvim_create_autocmd("TextYankPost", {
+	callback = function()
+		vim.highlight.on_yank({
+			higroup = "IncSearch",
+			timeout = 300,
+		})
+	end,
+})
+-- 禁用注释自动延续
+vim.api.nvim_create_autocmd("FileType", {
+	pattern = "*",
+	callback = function()
+		vim.opt.formatoptions:remove("c")
+		vim.opt.formatoptions:remove("r")
+		vim.opt.formatoptions:remove("o")
+	end,
 })

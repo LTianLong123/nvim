@@ -43,12 +43,7 @@ return {
 			"nvim-treesitter/nvim-treesitter",
 		},
 		config = function()
-			vim.keymap.set(
-				"n",
-				"<leader>gx",
-				"<cmd>FollowMarkdownLink<cr>",
-				{ desc = "[MD] Go to Link", silent = true }
-			)
+			vim.keymap.set("n", "<leader>gx", "<cmd>edit #<cr>", { desc = "[MD] Go Back to Link", silent = true })
 		end,
 	},
 	{
@@ -214,8 +209,10 @@ return {
 	},
 	{
 		-- 快速包裹字符
+		-- 已禁止
 		"kylechui/nvim-surround",
-		event = "InsertEnter",
+		enabled = false,
+		-- event = "InsertEnter",
 		opts = {
 			-- Defines plugin keymaps
 			keymaps = {
@@ -283,7 +280,7 @@ return {
 			vim.g.bookmark_highlight_lines = 1
 			vim.g.bookmark_save_per_working_dir = 0
 			vim.g.bookmark_auto_save = 1
-			vim.g.bookmark_manage_per_buffer = 1
+			vim.g.bookmark_manage_per_buffer = 0
 			vim.g.bookmark_auto_save_file = "/home/ltianlong123/.vim-bookmarks"
 			vim.g.bookmark_show_warning = 0
 			vim.g.bookmark_show_toggle_warning = 0

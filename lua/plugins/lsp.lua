@@ -147,8 +147,8 @@ return {
 				return
 			end
 
-			require("luasnip.loaders.from_vscode").lazy_load({ paths = "~/.config/nvim/snippets" })
-			--require("luasnip.loaders.from_vscode").lazy_load()
+			-- require("luasnip.loaders.from_vscode").lazy_load({ paths = "~/.config/nvim/snippets" })
+			require("luasnip.loaders.from_vscode").lazy_load()
 			--require("luasnip.loaders.from_snipmate").lazy_load({ paths = "~/.config/nvim/snippets" })
 			-- require("luasnip.loaders.from_lua").lazy_load({ paths = "~/.config/nvim/snippets" })
 
@@ -195,7 +195,6 @@ return {
 							Event = "",
 							Operator = "󰆕",
 							TypeParameter = "󰅲",
-							-- end
 						},
 						before = function(_, vim_item)
 							return vim_item
@@ -604,9 +603,11 @@ return {
 				typescript = { "prettierd", "prettier", stop_after_first = true },
 				javascriptreact = { "prettierd", "prettier", stop_after_first = true },
 				typescriptreact = { "prettierd", "prettier", stop_after_first = true },
-				html = { "prettierd", "prettier", stop_after_first = true },
-				css = { "prettierd", "prettier", stop_after_first = true },
+				-- html = { "prettierd", "prettier", stop_after_first = true },
+				-- css = { "prettierd", "prettier", stop_after_first = true },
 				json = { "prettierd", "prettier", stop_after_first = true },
+				jsonc = { "prettier" }, -- 针对 .jsonc 文件
+				--markdown = { "prettier" },
 				c = { "clang-format" },
 				cpp = { "clang-format" },
 				java = { "google-java-format" },
@@ -620,6 +621,17 @@ return {
 				timeout_ms = 500,
 				lsp_fallback = true,
 			},
+			formatters = {
+				prettier = {
+					-- 为 jsonc 文件指定 parser
+					prepend_args = function(ctx)
+						if ctx.filename:match("%.jsonc$") then
+							return { "--parser", "jsonc" }
+						end
+						return {}
+					end,
+				},
+			},
 		},
 	},
 	{
@@ -628,8 +640,9 @@ return {
 		dependencies = {
 			"nvim-lua/plenary.nvim",
 		},
+		-- lazy = true,
 		-- event = "VeryLazy",
-		ft = { "markdown", "jsonc" },
+		ft = { "markdown", "jsonc", "html", "css" },
 		config = function()
 			-- 在 config 函数内添加：
 			--vim.env.PATH = "D:\\SOFTWARE\\Python3.13.3\\Scripts;" .. vim.env.PATH  -- 替换为你的 Python 路径
