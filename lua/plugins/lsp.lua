@@ -642,7 +642,12 @@ return {
 		},
 		-- lazy = true,
 		-- event = "VeryLazy",
-		ft = { "markdown", "jsonc", "html", "css" },
+		ft = {
+			-- "markdown",
+			"jsonc",
+			"html",
+			"css",
+		},
 		config = function()
 			-- 在 config 函数内添加：
 			--vim.env.PATH = "D:\\SOFTWARE\\Python3.13.3\\Scripts;" .. vim.env.PATH  -- 替换为你的 Python 路径
@@ -697,7 +702,7 @@ return {
 							"typescript",
 							"javascriptreact",
 							"typescriptreact",
-							"markdown",
+							-- "markdown",
 							"json",
 							"jsonc",
 						},

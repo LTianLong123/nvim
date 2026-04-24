@@ -103,6 +103,7 @@ opt.hidden = true -- 允许隐藏buffer
 opt.errorbells = true -- 不需要报错声音
 opt.redrawtime = 10000
 opt.maxmempattern = 20000 -- increase max memory
+opt.nrformats = "bin,hex,alpha" -- c-a、c-x按顺序更改数字和字母
 
 -- 光标滚动显示行数和列数
 opt.scrolloff = 10

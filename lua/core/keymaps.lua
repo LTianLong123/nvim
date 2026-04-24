@@ -142,6 +142,10 @@ end, { desc = "[N] Diagnostic", silent = true })
 -- 临时界面
 kp.set("n", "<leader>nf", "<Cmd>enew<CR>", { desc = "[N] New Scratch File", silent = true })
 
+-- 跳转定义
+kp.set("n", "<leader>hi", "<C-]>", { desc = "[N] Go to Definition", silent = true })
+kp.set("n", "<leader>ho", "<C-o>", { desc = "[N] Back from Definition", silent = true })
+
 ----------------- 插件 ------------------------------
 --- Lazy
 kp.set("n", "<leader>lz", "<Cmd>Lazy<CR>", { silent = true, desc = "Open Lazy" })

@@ -30,6 +30,11 @@ return {
 		end,
 	},
 	{
+		-- markdown子弹笔记辅助
+		"bullets-vim/bullets.vim",
+		ft = { "markdown" },
+	},
+	{
 		-- 自动注释
 		"numToStr/Comment.nvim",
 		opts = {},
@@ -154,7 +159,7 @@ return {
 		end,
 	},
 	{
-		-- 自动补全字符
+		-- 自动补全成对字符
 		"windwp/nvim-autopairs",
 		event = "InsertEnter",
 		opts = {},
