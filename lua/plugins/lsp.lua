@@ -59,7 +59,7 @@ return {
 				["lua-language-server"] = {
 					settings = { Lua = { diagnostics = { globals = { "vim" } } } },
 				},
-				ruff = {},
+				-- ruff = {},
 				pyright = {},
 				basedpyright = {},
 				sqlls = {},
@@ -474,14 +474,14 @@ return {
 				end,
 			})
 
-			vim.lsp.config("ruff", {
-				cmd = { "ruff", "server" },
-				filetypes = { "python" },
-				root_markers = { "pyproject.toml", "ruff.toml", ".ruff.toml", ".git" },
-				init_options = {
-					settings = {},
-				},
-			})
+			-- vim.lsp.config("ruff", {
+			-- 	cmd = { "ruff", "server" },
+			-- 	filetypes = { "python" },
+			-- 	root_markers = { "pyproject.toml", "ruff.toml", ".ruff.toml", ".git" },
+			-- 	init_options = {
+			-- 		settings = {},
+			-- 	},
+			-- })
 			vim.lsp.config("basedpyright", {
 				cmd = { "basedpyright-langserver", "--stdio" },
 				filetypes = { "python" },
@@ -597,8 +597,8 @@ return {
 		opts = {
 			formatters_by_ft = {
 				lua = { "stylua" },
-				-- python = { "isort", "black" },
-				python = { "ruff_organize_imports", "ruff_format" },
+				python = { "isort", "black" },
+				-- python = { "ruff_organize_imports", "ruff_format" },
 				javascript = { "prettierd", "prettier", stop_after_first = true },
 				typescript = { "prettierd", "prettier", stop_after_first = true },
 				javascriptreact = { "prettierd", "prettier", stop_after_first = true },
