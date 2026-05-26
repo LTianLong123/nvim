@@ -61,7 +61,7 @@ return {
 				},
 				-- ruff = {},
 				pyright = {},
-				basedpyright = {},
+				--basedpyright = {},
 				sqlls = {},
 				--jdtls = {},
 				["typescript-language-server"] = {},
