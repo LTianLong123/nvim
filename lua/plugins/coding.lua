@@ -2,6 +2,7 @@ return {
 	{
 		-- 特殊值切换
 		"rmagatti/alternate-toggler",
+		enabled = true,
 		event = "BufReadPost",
 		opts = {
 			alternates = {

@@ -63,7 +63,7 @@ return {
 				pyright = {},
 				basedpyright = {},
 				sqlls = {},
-				jdtls = {},
+				--jdtls = {},
 				["typescript-language-server"] = {},
 				["html-lsp"] = {},
 				["css-lsp"] = {},
@@ -75,7 +75,7 @@ return {
 				["rust-analyzer"] = {},
 				["vue-language-server"] = {},
 				tinymist = {},
-				qmlls = {},
+				--qmlls = {},
 				--dcm = {},
 			}
 
@@ -610,26 +610,27 @@ return {
 				--markdown = { "prettier" },
 				c = { "clang-format" },
 				cpp = { "clang-format" },
-				java = { "google-java-format" },
+				--java = { "google-java-format" },
 				sql = { "sql-formatter" },
 				sh = { "shfmt" },
 				bash = { "shfmt" },
 				graphal = { "prettierd" },
 				yaml = { "prettierd" },
+				tex = { "tex-fmt" },
 			},
 			format_on_save = {
-				timeout_ms = 500,
+				timeout_ms = 2000,
 				lsp_fallback = true,
 			},
 			formatters = {
 				prettier = {
 					-- 为 jsonc 文件指定 parser
-					prepend_args = function(ctx)
-						if ctx.filename:match("%.jsonc$") then
-							return { "--parser", "jsonc" }
-						end
-						return {}
-					end,
+					-- prepend_args = function(ctx)
+					-- 	if ctx.filename:match("%.jsonc$") then
+					-- 		return { "--parser", "jsonc" }
+					-- 	end
+					-- 	return {}
+					-- end,
 				},
 			},
 		},
@@ -647,6 +648,7 @@ return {
 			"jsonc",
 			"html",
 			"css",
+			"python",
 		},
 		config = function()
 			-- 在 config 函数内添加：
@@ -670,7 +672,7 @@ return {
 			-- python
 			install("black")
 			-- java
-			install("google-java-format")
+			--install("google-java-format")
 			-- sql
 			install("sql-formatter")
 			--others

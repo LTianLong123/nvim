@@ -3,6 +3,7 @@ return {
 	{
 		-- 临时小型ai工具
 		"Kurama622/llm.nvim",
+		enabled = false,
 		dependencies = { "nvim-lua/plenary.nvim", "MunifTanjim/nui.nvim" },
 		cmd = { "LLMSessionToggle", "LLMSelectedTextHandler", "LLMAppHandler" },
 		config = function()
@@ -48,6 +49,7 @@ return {
 	{
 		-- vibe coding工具
 		"yetone/avante.nvim",
+		enabled = false,
 		ft = {
 			"c",
 			"cpp",

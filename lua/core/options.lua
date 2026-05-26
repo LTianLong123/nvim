@@ -95,6 +95,7 @@ opt.clipboard:append("unnamedplus") --系统 --> vim
 --- 光标及所在行
 opt.guicursor = ""
 opt.cursorline = true
+opt.cursorcolumn = true
 opt.ruler = true
 
 --- 其他设置

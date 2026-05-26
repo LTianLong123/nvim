@@ -21,7 +21,7 @@ return {
 				"java", --java语言
 				"javascript", --js语言
 				"json", --json语言
-				"latex", --latex语言
+				--"latex", --latex语言
 				"lua", --lua语言
 				"markdown", --markdown语言
 				"markdown_inline", -- markdown链接

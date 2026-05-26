@@ -286,7 +286,7 @@ return {
 			markdown = {
 				hover = {
 					["|(%S-)|"] = vim.cmd.help, -- vim help links
-					["%[.-%]%((%S-)%)"] = require("noice.util").open, -- markdown links
+					-- ["%[.-%]%((%S-)%)"] = require("noice.util").open, -- markdown links
 				},
 				highlights = {
 					["|%S-|"] = "@text.reference",
@@ -638,11 +638,14 @@ return {
 					[""] = "rainbow-delimiters",
 					lua = "rainbow-blocks",
 					python = "rainbow-delimiters",
+					-- python = "rainbow-blocks",
+					c = "rainbow-delimiters",
 				},
 				priority = {
 					[""] = 100,
 					lua = 210,
-					python = 240,
+					python = 210,
+					c = 220,
 				},
 				highlight = {
 					"RainbowDelimiterRed",
