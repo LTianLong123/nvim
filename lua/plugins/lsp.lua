@@ -644,11 +644,12 @@ return {
 		-- lazy = true,
 		-- event = "VeryLazy",
 		ft = {
-			-- "markdown",
+			"markdown",
 			"jsonc",
 			"html",
 			"css",
 			"python",
+			"lua",
 		},
 		config = function()
 			-- 在 config 函数内添加：

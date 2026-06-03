@@ -633,19 +633,45 @@ return {
 				strategy = {
 					[""] = "rainbow-delimiters.strategy.global",
 					commonlisp = "rainbow-delimiters.strategy.local",
+					vim = "rainbow-delimiters.strategy.local",
+					-- Use local for HTML
+					html = "rainbow-delimiters.strategy.local",
+					-- Pick the strategy for LaTeX dynamically based on the buffer size
+					latex = function(bufnr)
+						-- Disabled for very large files, global strategy for large files,
+						-- local strategy otherwise
+						local line_count = vim.api.nvim_buf_line_count(bufnr)
+						if line_count > 10000 then
+							return nil
+						elseif line_count > 1000 then
+							return "rainbow-delimiters.strategy.global"
+						end
+						return "rainbow-delimiters.strategy.local"
+					end,
 				},
 				query = {
 					[""] = "rainbow-delimiters",
-					lua = "rainbow-blocks",
 					python = "rainbow-delimiters",
-					-- python = "rainbow-blocks",
+					lua = "rainbow-blocks",
 					c = "rainbow-delimiters",
+					bash = "rainbow-delimiters",
+					sh = "rainbow-delimiters",
+					latex = "rainbow-blocks",
+					-- Determine the query dynamically
+					query = function(bufnr)
+						-- Use blocks for read-only buffers like in `:InspectTree`
+						local is_nofile = vim.bo[bufnr].buftype == "nofile"
+						return is_nofile and "rainbow-blocks" or "rainbow-delimiters"
+					end,
 				},
 				priority = {
 					[""] = 100,
+					python = 200,
 					lua = 210,
-					python = 210,
 					c = 220,
+					bash = 200,
+					sh = 200,
+					latex = 210,
 				},
 				highlight = {
 					"RainbowDelimiterRed",

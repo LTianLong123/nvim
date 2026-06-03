@@ -37,6 +37,7 @@ return {
 				"vue", --vue框架
 				"yaml", --yaml语言
 			},
+			rainbow = { enable = true },
 			highlight = { enable = true },
 		},
 		opts_extend = { "ensure_installed" },

@@ -41,7 +41,7 @@ return {
 		"catppuccin/nvim",
 		name = "catppuccin",
 		priority = 1000,
-		-- lazy = true,
+		--lazy = true,
 		opts = {
 			flavour = "auto", -- latte, frappe, macchiato, mocha
 			background = { -- :h background
@@ -83,6 +83,7 @@ return {
 					CmpBorder = { fg = colors.surface2 },
 					-- Pmenu = { bg = colors.none },
 					SnacksDashboardIcon = { fg = colors.sapphire, bold = true },
+					Delimiter = { fg = colors.sapphire },
 				}
 			end,
 			default_integrations = true,
@@ -169,6 +170,40 @@ return {
 		config = function(_, opts)
 			require("dracula").setup(opts)
 			vim.cmd("colorscheme dracula")
+		end,
+	},
+	{
+		-- eldritch theme
+		"eldritch-theme/eldritch.nvim",
+		-- lazy = true
+		priority = 1000,
+		opts = {
+			transparent = true,
+			terminal_colors = true,
+			styles = {
+				comments = { italic = true },
+				keywords = { bold = true, italic = true },
+				functions = { bold = true },
+				variables = {},
+				sidebars = "transparent",
+				floats = "transparent",
+			},
+			sidebars = {
+				--"qf",
+				--"help",
+				--"terminal",
+				--"packer",
+			},
+			hide_inactive_statusline = false,
+			dim_inactive = false,
+			lualine_bold = true,
+			on_colors = function(colors)
+				colors.error = "ff0000"
+			end,
+			--on_highlights = function (highlights, colors) end,
+		},
+		config = function(opts)
+			require("eldritch").setup(opts)
 		end,
 	},
 	{

@@ -114,6 +114,8 @@ opt.conceallevel = 2
 
 -- 窗口边框样式
 opt.winborder = "rounded"
+opt.pumborder = "rounded"
+opt.pumheight = 7
 
 -- 虚拟选择()
 opt.virtualedit = "block"
@@ -190,11 +192,3 @@ opt.modifiable = true -- 允许缓冲区编辑
 -- nvimtree
 vim.g.loaded_netrw = 1
 vim.g.loaded_netrwPlugin = 1
-
--- rainbow-delimiters
-vim.g.rainbow_delimiters = {
-	strategy = { [""] = "global" },
-	query = { [""] = "rainbow-delimiters" },
-}
-
---- 主题
