@@ -168,7 +168,13 @@ kp.set("n", "<leader>bp", "<Cmd>BufferLinePick<CR>", { silent = true, desc = "[B
 kp.set("n", "<leader>bD", "<Cmd>bdelete<CR>", { silent = true, desc = "[Buffers] Delete Buffer" }) -- 删除标签页
 
 --- hop
-kp.set("n", "<leader>hp", "<Cmd>HopWord<CR>", { silent = true }) -- 跳转字词
+kp.set("n", "<leader>hpw", "<Cmd>HopWord<CR>", { silent = true, desc = "[Hop] Word" }) -- 跳转字词
+kp.set("n", "<leader>hpc", "<Cmd>HopChar1<CR>", { silent = true, desc = "[Hop] 1 Char" }) -- 跳转单个字词
+kp.set("n", "<leader>hpC", "<Cmd>HopChar2<CR>", { silent = true, desc = "[Hop] 2 Char" }) -- 跳转单个字词
+kp.set("n", "<leader>hpp", "<Cmd>HopPattern<CR>", { silent = true, desc = "[Hop] Global Pattern" }) -- 全局跳转
+kp.set("n", "<leader>hpl", "<Cmd>HopLine<CR>", { silent = true, desc = "[Hop] Line Start" }) -- 跳转行首
+kp.set("n", "<leader>hps", "<Cmd>HopLineStart<CR>", { silent = true, desc = "[Hop] Line Start with Char" }) -- 跳转无空白行首
+kp.set("n", "<leader>hpn", "<Cmd>HopNodes<CR>", { silent = true, desc = "[Hop] Nodes" }) -- 跳转段落
 
 -- telescope
 --kp.set("n", "<leader>ff", ":Telescope find_files<CR>", { silent = true }) -- 查找文件名
@@ -251,6 +257,17 @@ kp.set(
 kp.set("n", "<leader>ca", "<Cmd>ColorizerAttachToBuffer<CR>", { silent = true, desc = "[Colorizer] Open" })
 kp.set("n", "<leader>cd", "<Cmd>ColorizerDetachFromBuffer<CR>", { silent = true, desc = "[Colorizer] Stop" })
 kp.set("n", "<leader>ct", "<Cmd>ColorizerToggle<CR>", { silent = true, desc = "[Colorizer] Toggle" })
+
+-- nvim-highlight-colors
+kp.set("n", "<leader>cA", function()
+	require("nvim-highlight-colors").turnOn()
+end, { silent = true, desc = "[ColorHighlight] On" })
+kp.set("n", "<leader>cD", function()
+	require("nvim-highlight-colors").turnOff()
+end, { silent = true, desc = "[ColorHighlight] Off" })
+kp.set("n", "<leader>cT", function()
+	require("nvim-highlight-colors").toggle()
+end, { silent = true, desc = "[ColorHighlight] Toggle" })
 
 -- which-key
 kp.set("n", "<leader>kp", "<Cmd>WhichKey<CR>", { desc = "Which-Key", silent = true })

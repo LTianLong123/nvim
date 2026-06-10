@@ -59,11 +59,11 @@ return {
 				["lua-language-server"] = {
 					settings = { Lua = { diagnostics = { globals = { "vim" } } } },
 				},
-				-- ruff = {},
+				ruff = {},
 				pyright = {},
-				--basedpyright = {},
+				basedpyright = {},
 				sqlls = {},
-				--jdtls = {},
+				gopls = {},
 				["typescript-language-server"] = {},
 				["html-lsp"] = {},
 				["css-lsp"] = {},
@@ -474,14 +474,14 @@ return {
 				end,
 			})
 
-			-- vim.lsp.config("ruff", {
-			-- 	cmd = { "ruff", "server" },
-			-- 	filetypes = { "python" },
-			-- 	root_markers = { "pyproject.toml", "ruff.toml", ".ruff.toml", ".git" },
-			-- 	init_options = {
-			-- 		settings = {},
-			-- 	},
-			-- })
+			vim.lsp.config("ruff", {
+				cmd = { "ruff", "server" },
+				filetypes = { "python" },
+				root_markers = { "pyproject.toml", "ruff.toml", ".ruff.toml", ".git" },
+				init_options = {
+					settings = {},
+				},
+			})
 			vim.lsp.config("basedpyright", {
 				cmd = { "basedpyright-langserver", "--stdio" },
 				filetypes = { "python" },
@@ -512,6 +512,16 @@ return {
 
 			vim.lsp.enable("qmlls", {
 				filetypes = { "qml" },
+			})
+
+			vim.lsp.enable("gopls", {
+				filetypes = { "go", "gomod", "gowork", "gotmpl" },
+				-- cmd = { "gopls" },
+				settings = {
+					gopls = {
+						semanticTokens = false,
+					},
+				},
 			})
 		end,
 	},

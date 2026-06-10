@@ -14,9 +14,6 @@ require("core.autocmds")
 -- 浮动终端
 require("core.floaterm")
 
--- colors文件
---require("colors.personal-theme")
-
 --- config文件
 -- lazy.nvim插件管理器配置
 require("config.plug-setup")

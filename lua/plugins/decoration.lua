@@ -407,40 +407,41 @@ return {
 			},
 		},
 	},
-	-- {
-	-- 	-- 显示色彩字符串
-	-- 	"norcalli/nvim-colorizer.lua",
-	-- 	cmd = { "ColorizerToggle", "ColorizerAttachToBuffer" },
-	-- 	opts = {
-	-- 		"*",
-	-- 		-- "css",
-	-- 		-- "javascript",
-	-- 		-- "javascriptreact",
-	-- 		-- "typescript",
-	-- 		-- "typescriptreact",
-	-- 		-- "html",
-	-- 		-- DEFAULT_OPTIONS = {
-	-- 		use_default_options = {
-	-- 			RGB = true, -- #RGB hex codes
-	-- 			RRGGBB = true, -- #RRGGBB hex codes
-	-- 			names = true, -- "Name" codes like Blue
-	-- 			RRGGBBAA = true, -- #RRGGBBAA hex codes
-	-- 			rgb_fn = true, -- CSS rgb() and rgba() functions
-	-- 			hsl_fn = true, -- CSS hsl() and hsla() functions
-	-- 			css = true, -- Enable all CSS features: rgb_fn, hsl_fn, names, RGB, RRGGBB
-	-- 			css_fn = true, -- Enable all CSS *functions*: rgb_fn, hsl_fn
-	-- 			-- Available modes: foreground, background
-	-- 			mode = "background", -- Set the display mode.
-	-- 		},
-	-- 	},
-	-- 	config = function(_, opts)
-	-- 		require("colorizer").setup(opts)
-	-- 	end,
-	-- },
+	{
+		-- 显示色彩字符串
+		"norcalli/nvim-colorizer.lua",
+		cmd = { "ColorizerToggle", "ColorizerAttachToBuffer" },
+		opts = {
+			"*",
+			-- "css",
+			-- "javascript",
+			-- "javascriptreact",
+			-- "typescript",
+			-- "typescriptreact",
+			-- "html",
+			-- DEFAULT_OPTIONS = {
+			use_default_options = {
+				RGB = true, -- #RGB hex codes
+				RRGGBB = true, -- #RRGGBB hex codes
+				names = true, -- "Name" codes like Blue
+				RRGGBBAA = true, -- #RRGGBBAA hex codes
+				rgb_fn = true, -- CSS rgb() and rgba() functions
+				hsl_fn = true, -- CSS hsl() and hsla() functions
+				css = true, -- Enable all CSS features: rgb_fn, hsl_fn, names, RGB, RRGGBB
+				css_fn = true, -- Enable all CSS *functions*: rgb_fn, hsl_fn
+				-- Available modes: foreground, background
+				mode = "background", -- Set the display mode.
+			},
+		},
+		config = function(_, opts)
+			require("colorizer").setup(opts)
+		end,
+	},
 	{
 		-- 显示色彩字符串
 		"catgoose/nvim-colorizer.lua",
-		event = "BufReadPre",
+		enbaled = false,
+		--event = "BufReadPre",
 		opts = {
 			filetypes = { "*" }, -- filetypes to highlight, "*" for all
 			buftypes = {}, -- buftypes to highlight
@@ -529,6 +530,25 @@ return {
 		},
 		config = function(opts)
 			require("colorizer").setup(opts)
+		end,
+	},
+	{
+		"brenoprata10/nvim-highlight-colors",
+		opts = {
+			render = "background",
+			enable_hex = true,
+			enable_short_hex = true,
+			enable_rgb = true,
+			enable_hsl = true,
+			enable_ansi = true,
+			enable_xterm256 = true,
+			enable_xtermTrueColor = true,
+			enbale_hsl_without_function = false,
+			enable_named_colors = true,
+			enable_tailwind = false,
+		},
+		config = function(opts)
+			require("nvim-highlight-colors").setup(opts)
 		end,
 	},
 	{

@@ -42,6 +42,63 @@ return {
 		event = "InsertEnter",
 	},
 	{
+		-- 自动跳转文本
+		"folke/flash.nvim",
+		event = "VeryLazy",
+		opts = {
+			modes = {
+				search = {
+					enabled = true,
+				},
+				char = {
+					jump_labels = true,
+				},
+			},
+		},
+		keys = {
+			{
+				"<leader>fLs",
+				mode = { "n", "x", "o" },
+				function()
+					require("flash").jump()
+				end,
+				desc = "[Flash] Jump",
+			},
+			{
+				"<leader>fLS",
+				mode = { "n", "x", "o" },
+				function()
+					require("flash").treesitter()
+				end,
+				desc = "[Flash] Treesitter",
+			},
+			{
+				"<leader>fLr",
+				mode = { "o" },
+				function()
+					require("flash").remote()
+				end,
+				desc = "[Flash] Remote",
+			},
+			{
+				"<leader>fLR",
+				mode = { "x", "o" },
+				function()
+					require("flash").treesitter_search()
+				end,
+				desc = "[Flash] Treesitter Search",
+			},
+			{
+				"<C-S>",
+				mode = { "c" },
+				function()
+					require("flash").toggle()
+				end,
+				desc = "[Flash] Toggle Search",
+			},
+		},
+	},
+	{
 		-- markdown链接跳转
 		"jghauser/follow-md-links.nvim",
 		ft = "markdown", -- 仅在 markdown 文件中加载
@@ -64,6 +121,7 @@ return {
 		cmd = "HopWord",
 		opts = {
 			hint_position = 1,
+			--keys = 'etovxqpdygfblzhckisuran'
 		},
 	},
 	{

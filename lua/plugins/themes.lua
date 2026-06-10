@@ -2,7 +2,7 @@ return {
 	{
 		-- tokyonight颜色主题
 		"folke/tokyonight.nvim",
-		lazy = true,
+		--lazy = true,
 		opts = {
 			style = "moon",
 			transparent = true, -- 关键：启用透明背景
@@ -41,7 +41,7 @@ return {
 		"catppuccin/nvim",
 		name = "catppuccin",
 		priority = 1000,
-		--lazy = true,
+		lazy = true,
 		opts = {
 			flavour = "auto", -- latte, frappe, macchiato, mocha
 			background = { -- :h background
