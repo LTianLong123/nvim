@@ -59,7 +59,7 @@ return {
 				["lua-language-server"] = {
 					settings = { Lua = { diagnostics = { globals = { "vim" } } } },
 				},
-				ruff = {},
+				--ruff = {},
 				pyright = {},
 				basedpyright = {},
 				sqlls = {},
