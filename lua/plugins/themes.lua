@@ -2,7 +2,7 @@ return {
 	{
 		-- tokyonight颜色主题
 		"folke/tokyonight.nvim",
-		--lazy = true,
+		lazy = true,
 		opts = {
 			style = "moon",
 			transparent = true, -- 关键：启用透明背景
@@ -41,12 +41,12 @@ return {
 		"catppuccin/nvim",
 		name = "catppuccin",
 		priority = 1000,
-		lazy = true,
+		--lazy = true,
 		opts = {
 			flavour = "auto", -- latte, frappe, macchiato, mocha
 			background = { -- :h background
 				light = "latte",
-				dark = "macchiato",
+				dark = "frappe",
 			},
 			transparent_background = true, -- disables setting the background color.
 			show_end_of_buffer = false, -- shows the '~' characters after the end of buffers
@@ -113,6 +113,14 @@ return {
 		config = function(_, opts)
 			require("catppuccin").setup(opts)
 			vim.cmd("colorscheme catppuccin")
+		end,
+	},
+	{
+		"challenger-deep-theme/vim",
+		enabled = true,
+		lazy = true,
+		config = function()
+			vim.cmd("colorscheme challenger-deep")
 		end,
 	},
 	{
