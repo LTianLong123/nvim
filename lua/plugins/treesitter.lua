@@ -25,6 +25,7 @@ return {
 				"lua", --lua语言
 				"markdown", --markdown语言
 				"markdown_inline", -- markdown链接
+				-- "norg", -- org mode in neovim
 				"python", --python语言
 				"r", --r语言
 				"rust", --rust语言
