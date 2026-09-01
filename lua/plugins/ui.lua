@@ -19,7 +19,7 @@ return {
 				--right_trunc_marker = " ",
 				--max_name_length = 18,
 				--max_prefix_length = 15, -- prefix used when a buffer is de-duplicated
-				tab_size = 24,
+				tab_size = 28,
 				close_command = function(n)
 					require("snacks").bufdelete(n)
 				end,
@@ -304,7 +304,8 @@ return {
 					highlight = "Normal",
 				},
 				GitAdd = {
-					text = "┃",
+					-- text = "┃",
+					text = "+",
 					priority = 7,
 					gui = nil,
 					color = nil,
@@ -313,7 +314,8 @@ return {
 					highlight = "GitSignsAdd",
 				},
 				GitChange = {
-					text = "┃",
+					-- text = "┃",
+					text = "*",
 					priority = 7,
 					gui = nil,
 					color = nil,
@@ -322,7 +324,8 @@ return {
 					highlight = "GitSignsChange",
 				},
 				GitDelete = {
-					text = "▁",
+					-- text = "▁",
+					text = "~",
 					priority = 7,
 					gui = nil,
 					color = nil,
@@ -366,7 +369,7 @@ return {
 			handlers = {
 				cursor = true,
 				diagnostic = true,
-				gitsigns = false, -- Requires gitsigns
+				gitsigns = true, -- Requires gitsigns
 				handle = true,
 				search = true, -- Requires hlslens
 				ale = false, -- Requires ALE
