@@ -113,6 +113,10 @@ kp.set("n", "<leader>s<Down>", "<C-w>-", { desc = "[N] Resize Window to Below", 
 kp.set("n", "<leader>s<Up>", "<C-w>+", { desc = "[N] Resize Window to Up", silent = true })
 kp.set("n", "<leader>s<Right>", "<C-w>>", { desc = "[N] Resize Window to Right", silent = true })
 
+--- toggle cursorcolumn
+kp.set("n", "<leader>cco", "<cmd>lua vim.opt.cursorcolumn=true<cr>", { desc = "[N] CursorColumn On", silent = true })
+kp.set("n", "<leader>ccn", "<cmd>lua vim.opt.cursorcolumn=false<cr>", { desc = "[N] CursorColumn Off", silent = true })
+
 --- 取消高亮
 kp.set("n", "<leader>nh", "<Cmd>nohl<CR>", { desc = "[N] No Highlight", silent = true })
 

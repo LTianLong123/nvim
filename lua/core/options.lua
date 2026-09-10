@@ -95,7 +95,7 @@ opt.clipboard:append("unnamedplus") --系统 --> vim
 --- 光标及所在行
 opt.guicursor = ""
 opt.cursorline = true
-opt.cursorcolumn = true
+opt.cursorcolumn = false
 opt.ruler = true
 
 --- 其他设置
@@ -107,8 +107,8 @@ opt.maxmempattern = 20000 -- increase max memory
 opt.nrformats = "bin,hex,alpha" -- c-a、c-x按顺序更改数字和字母
 
 -- 光标滚动显示行数和列数
-opt.scrolloff = 10
-opt.sidescrolloff = 12
+opt.scrolloff = 6
+opt.sidescrolloff = 10
 
 opt.conceallevel = 2
 
