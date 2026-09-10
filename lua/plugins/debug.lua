@@ -4,10 +4,13 @@ return {
 		-- 调试核心功能
 		"mfussenegger/nvim-dap",
 		--event = "VeryLazy",
-		lazy = true,
-		cmd = { "DapContinue", "DapToggleBreakpoint" },
+		-- lazy = true,
+		-- cmd = { "DapContinue", "DapToggleBreakpoint" },
 		optional = true,
 		dependencies = {
+			"rcarriga/nvim-dap-ui",
+			"nvim-neotest/nvim-nio",
+			"theHamsta/nvim-dap-virtual-text",
 			"mfussenegger/nvim-dap-python",
             -- stylua: ignore
             keys = {
@@ -20,7 +23,6 @@ return {
 		},
 		config = function()
 			local dap = require("dap")
-			-- require('dap.ext.vscode').load_launchjs(vim.fn.expand '~' .. '/dotfiles/.config/vscode/launch.json', { cppdbg = { 'python', 'qmt' } })
 
 			-- NOTE: configure adapters
 			--
@@ -30,6 +32,10 @@ return {
 				command = "OpenDebugAD7", -- or if not in $PATH: "/absolute/path/to/OpenDebugAD7"
 				options = { detached = false },
 			}
+			-- dap.adapters.codelldb = {
+			-- 	type = "executable",
+			-- 	command = "codelldb", -- or if not in $PATH: "/absolute/path/to/OpenDebugAD7"
+			-- }
 			dap.adapters.gdb = {
 				type = "executable",
 				command = "gdb",
@@ -239,7 +245,7 @@ return {
 			"<F7>",
 		},
 		config = function()
-			require("nvim-dap-virtual-text").setup()
+			require("nvim-dap-virtual-text").setup({ commented = true, virt_text_pos = "eol" })
 			--require("noice").setup()
 			local ok, noice = pcall(require, "noice")
 			if ok then
@@ -305,40 +311,40 @@ return {
 			-- keymaps
 			vim.keymap.set("n", "<leader>du", function()
 				dapui.toggle({ reset = true })
-			end, { desc = "DAP: Toggle UI" })
+			end, { desc = "Debug: Toggle UI" })
 			vim.keymap.set("n", "<F1>", function()
 				dapui.toggle({ reset = true })
-			end, { desc = "DAP: Toggle UI" })
-			vim.keymap.set("n", "<leader>ds", dap.continue, { desc = " Start/Continue" })
-			vim.keymap.set("n", "<F2>", dap.continue, { desc = " Start/Continue" })
-			vim.keymap.set("n", "<leader>di", dap.step_into, { desc = " Step into" })
-			vim.keymap.set("n", "<F3>", dap.step_into, { desc = " Step into" })
-			vim.keymap.set("n", "<leader>do", dap.step_over, { desc = " Step over" })
-			vim.keymap.set("n", "<F4>", dap.step_over, { desc = " Step over" })
-			vim.keymap.set("n", "<leader>dO", dap.step_out, { desc = " Step out" })
-			vim.keymap.set("n", "<F5>", dap.step_out, { desc = " Step out" })
-			vim.keymap.set("n", "<leader>dq", dap.close, { desc = "DAP: Close session" })
-			vim.keymap.set("n", "<leader>dr", dap.restart_frame, { desc = "DAP: Restart frame" })
-			vim.keymap.set("n", "<F6>", dap.restart, { desc = "DAP: Start over" })
+			end, { desc = "Debug: Toggle UI" })
+			vim.keymap.set("n", "<leader>ds", dap.continue, { desc = "Debug:  Start/Continue" })
+			vim.keymap.set("n", "<F2>", dap.continue, { desc = "Debug:  Start/Continue" })
+			vim.keymap.set("n", "<leader>di", dap.step_into, { desc = "Debug:  Step into" })
+			vim.keymap.set("n", "<F3>", dap.step_into, { desc = "Debug:  Step into" })
+			vim.keymap.set("n", "<leader>do", dap.step_over, { desc = "Debug:  Step over" })
+			vim.keymap.set("n", "<F4>", dap.step_over, { desc = "Debug:  Step over" })
+			vim.keymap.set("n", "<leader>dO", dap.step_out, { desc = "Debug:  Step out" })
+			vim.keymap.set("n", "<F5>", dap.step_out, { desc = "Debug:  Step out" })
+			vim.keymap.set("n", "<leader>dq", dap.close, { desc = "Debug: Close session" })
+			vim.keymap.set("n", "<leader>dr", dap.restart_frame, { desc = "Debug: Restart frame" })
+			vim.keymap.set("n", "<F6>", dap.restart, { desc = "Debug: Start over" })
 			-- vim.keymap.set('n', '<F6>', function()
 			--   pcall(function() dap.terminate() end)
 			--   vim.defer_fn(function()
 			--   pcall(function() dap.continue() end)
 			--   end, 500)
 			-- end, { desc = 'DAP: Start over' })
-			vim.keymap.set("n", "<leader>dQ", dap.terminate, { desc = " Terminate session" })
+			vim.keymap.set("n", "<leader>dt", dap.terminate, { desc = "Debug:  Terminate session" })
 			vim.keymap.set("n", "<F7>", dap.terminate, { desc = " Terminate session" })
 
-			vim.keymap.set("n", "<leader>dc", dap.run_to_cursor, { desc = "DAP: Run to Cursor" })
-			vim.keymap.set("n", "<leader>dR", dap.repl.toggle, { desc = "DAP: Toggle REPL" })
-			vim.keymap.set("n", "<leader>dh", require("dap.ui.widgets").hover, { desc = "DAP: Hover" })
+			vim.keymap.set("n", "<leader>dc", dap.run_to_cursor, { desc = "Debug: Run to Cursor" })
+			vim.keymap.set("n", "<leader>dR", dap.repl.toggle, { desc = "Debug: Toggle REPL" })
+			vim.keymap.set("n", "<leader>dh", require("dap.ui.widgets").hover, { desc = "Debug: Hover" })
 
-			vim.keymap.set("n", "<leader>db", dap.toggle_breakpoint, { desc = "DAP: Breakpoint" })
+			vim.keymap.set("n", "<leader>db", dap.toggle_breakpoint, { desc = "Debug: Breakpoint" })
 			vim.keymap.set("n", "<leader>dB", function()
 				local input = vim.fn.input("Condition for breakpoint:")
 				dap.set_breakpoint(input)
-			end, { desc = "DAP: Conditional Breakpoint" })
-			vim.keymap.set("n", "<leader>dD", dap.clear_breakpoints, { desc = "DAP: Clear Breakpoints" })
+			end, { desc = "Debug: Conditional Breakpoint" })
+			vim.keymap.set("n", "<leader>dD", dap.clear_breakpoints, { desc = "Debug: Clear Breakpoints" })
 		end,
 	},
 	{
