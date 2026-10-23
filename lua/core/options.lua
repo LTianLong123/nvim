@@ -108,7 +108,7 @@ opt.nrformats = "bin,hex,alpha" -- c-a、c-x按顺序更改数字和字母
 
 -- 光标滚动显示行数和列数
 opt.scrolloff = 6
-opt.sidescrolloff = 10
+opt.sidescrolloff = 8
 
 opt.conceallevel = 2
 
