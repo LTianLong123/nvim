@@ -61,7 +61,7 @@ return {
 				},
 				--ruff = {},
 				pyright = {},
-				basedpyright = {},
+				-- basedpyright = {},
 				sqlls = {},
 				gopls = {},
 				["typescript-language-server"] = {},
@@ -494,14 +494,14 @@ return {
 					"Pipfile",
 					".git",
 				},
-				settings = {
-					basedpyright = {
-						analysis = {
-							autoSearchPaths = true,
-							diagnosticMode = "openFilesOnly",
-						},
-					},
-				},
+				-- settings = {
+				-- 	basedpyright = {
+				-- 		analysis = {
+				-- 			autoSearchPaths = true,
+				-- 			diagnosticMode = "openFilesOnly",
+				-- 		},
+				-- 	},
+				-- },
 			})
 
 			vim.lsp.enable("vue_ls", {
