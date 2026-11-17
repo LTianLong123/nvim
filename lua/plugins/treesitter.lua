@@ -45,7 +45,7 @@ return {
 			},
 			rainbow = { enable = true },
 			highlight = { enable = true },
-			indent = { enable = true },
+			indent = { enable = false },
 		},
 		opts_extend = { "ensure_installed" },
 	},
