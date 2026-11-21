@@ -552,6 +552,8 @@ return {
 					finder = "explorer",
 					sort = { fields = { "sort" } },
 					supports_live = true,
+					hidden = true,
+					ignored = true,
 					tree = true,
 					watch = true,
 					diagnostics = true,

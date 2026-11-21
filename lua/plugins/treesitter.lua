@@ -16,8 +16,11 @@ return {
 				"css", --css语言
 				"csv", --csv表格数据
 				"dart", --dart应用开发
+				"diff", --git diff
 				"gitignore", --git_ignore配置
+				"go", --go语言
 				"html", --html语言
+				"http", --http协议
 				"java", --java语言
 				"javascript", --js语言
 				"json", --json语言
@@ -32,14 +35,17 @@ return {
 				"scss",
 				"sql", --sql语言
 				"toml", --toml语言
+				"tsx", --tsx模板
 				"typescript", --ts语言
 				"typst", --typst语言
 				"vim", --vimscript语言
+				"vimdoc", --vimdoc文本
 				"vue", --vue框架
 				"yaml", --yaml语言
 			},
 			rainbow = { enable = true },
 			highlight = { enable = true },
+			indent = { enable = false },
 		},
 		opts_extend = { "ensure_installed" },
 	},
