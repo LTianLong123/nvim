@@ -601,6 +601,46 @@ return {
 		-- },
 	},
 	{
+		-- linting 工具
+		"mfussenegger/nvim-lint",
+		event = { "BufReadPre", "BufNewFile" },
+		dependencies = {
+			"williamboman/mason.nvim",
+		},
+		opts = {},
+		config = function()
+			-- 配置 mason 和 lint 列表
+			require("mason").setup()
+			local ensure_installed = {
+				"shellcheck",
+				-- "clang-tidy",
+			}
+			-- 自动安装
+			local registry = require("mason-registry")
+			registry.refresh(function()
+				for _, tool in ipairs(ensure_installed) do
+					local p = registry.get_package(tool)
+					if not p:is_installed() then
+						p:install()
+					end
+				end
+			end)
+			-- 配置对应的 linter
+			require("lint").linters_by_ft = {
+				-- c = { "clang-tidy" },
+				-- cpp = { "clang-tidy" },
+				sh = { "shellcheck" },
+				bash = { "shellcheck" },
+			}
+			-- 设置自动触发时机
+			vim.api.nvim_create_autocmd({ "BufWritePost", "InsertLeave" }, {
+				callback = function()
+					require("lint").try_lint()
+				end,
+			})
+		end,
+	},
+	{
 		-- 自动格式化
 		"stevearc/conform.nvim",
 		event = "BufWritePre",
