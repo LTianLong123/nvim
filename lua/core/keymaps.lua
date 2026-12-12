@@ -29,10 +29,10 @@ kp.set({ "n", "x" }, "wq", "<Cmd>wq<CR>", { desc = "Save and Quit", silent = tru
 kp.set({ "n", "x" }, "qa", "<Cmd>q!<CR>", { desc = "Quit Immediately", silent = true })
 
 --- 移动光标
-kp.set({ "n", "x" }, "lb", "^", { desc = "[N/V] Move to the begin word", silent = true }) -- 跳至行首
-kp.set({ "n", "x" }, "lg", "g_", { desc = "[N/V] Move to the end word", silent = true }) -- 跳至行首
-kp.set({ "n", "x" }, "l0", "0", { desc = "[N/V] Move to the begin of line", silent = true }) -- 跳至行尾
-kp.set({ "n", "x" }, "le", "$", { desc = "[N/V] Move to the end of line", silent = true }) -- 跳至行尾
+kp.set({ "n", "x" }, "[b", "^", { desc = "[N/V] Move to the begin word", silent = true }) -- 跳至行首
+kp.set({ "n", "x" }, "[g", "g_", { desc = "[N/V] Move to the end word", silent = true }) -- 跳至行首
+kp.set({ "n", "x" }, "[0", "0", { desc = "[N/V] Move to the begin of line", silent = true }) -- 跳至行尾
+kp.set({ "n", "x" }, "[e", "$", { desc = "[N/V] Move to the end of line", silent = true }) -- 跳至行尾
 kp.set({ "n", "x" }, "gb", "g0", { desc = "[N/V] Move to the begin of wrap line", silent = true }) -- 跳至行首
 kp.set({ "n", "x" }, "ge", "g$", { desc = "[N/V] Move to the end of wrap line", silent = true }) -- 跳至行首
 kp.set({ "n", "x" }, "U", "5k", { desc = "[N/V] Move to 5 Lines Above", silent = true }) -- 快速向上移动
