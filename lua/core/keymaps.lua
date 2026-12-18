@@ -90,6 +90,14 @@ kp.set("i", "<C-k>", "<Up>", { desc = "[I] Move to Up", silent = true })
 kp.set("v", "J", ":m '>+1<CR>gv=gv", { desc = "[V] Move to Below", silent = true })
 kp.set("v", "K", ":m '<-2<CR>gv=gv", { desc = "[V] Move to Up", silent = true })
 
+-- 选择区域替换文本
+kp.set(
+	"v",
+	"<leader>rwv",
+	[[:s/\<<C-R><C-W>\>//g<Left><Left>]],
+	{ desc = "[V] Replace word on select area", silent = true }
+)
+
 ------ 普通模式
 --- 跨行移动
 kp.set(
