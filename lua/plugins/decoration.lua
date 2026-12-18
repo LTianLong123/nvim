@@ -105,8 +105,7 @@ return {
 			vim.g.mkdp_page_title = "${name}" -- 预览页面标题
 			vim.g.mkdp_theme = "dark" -- 预览主题 (dark/light)
 			-- markdown预览主题css配置文件绝对路径: /home/ltianlong123/path/to/file/markdown.css
-			vim.g.mkdp_markdown_css = "~/.config/markdown_hl/github-dark.css"
-
+			vim.g.mkdp_markdown_css = ""
 			-- markdown高亮主题css配置文件绝对路径: /home/ltianlong123/path/to/file/highlight.css
 			vim.g.mkdp_highlight_css = ""
 		end,
