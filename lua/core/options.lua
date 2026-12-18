@@ -115,7 +115,7 @@ opt.conceallevel = 2
 -- 窗口边框样式
 opt.winborder = "rounded"
 opt.pumborder = "rounded"
-opt.pumheight = 7
+opt.pumheight = 12
 
 -- 虚拟选择()
 opt.virtualedit = "block"

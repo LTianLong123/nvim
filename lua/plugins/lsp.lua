@@ -523,6 +523,11 @@ return {
 					},
 				},
 			})
+
+			vim.lsp.enable("nim_langserver", {
+				filetypes = { "nim" },
+				cmd = { "nimlangserver" },
+			})
 		end,
 	},
 	{
