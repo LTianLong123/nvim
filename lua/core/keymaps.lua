@@ -224,13 +224,13 @@ kp.set(
 )
 kp.set(
 	{ "n", "x" },
-	"<F7>",
+	"<leader><F7>",
 	"<Cmd>exe winheight(0)/3.'split' | term python %<CR>",
 	{ silent = true, desc = "[Term] Run Python File in Bottom Terminal" }
 )
 kp.set(
 	{ "n", "x" },
-	"<F5>",
+	"<leader><F5>",
 	"<Cmd>exe winheight(0)/2.'vsplit' | term python %<CR>",
 	{ silent = true, desc = "[Term] Run Python File in Right Side Terminal" }
 )
