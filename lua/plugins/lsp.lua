@@ -528,6 +528,11 @@ return {
 				filetypes = { "nim" },
 				cmd = { "nimlangserver" },
 			})
+
+			vim.lsp.enable("hls", {
+				filetypes = { "haskell", "lhaskell", "cabal" },
+				cmd = { "haskell-language-server-wrapper", "--lsp" },
+			})
 		end,
 	},
 	{
