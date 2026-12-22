@@ -35,8 +35,8 @@ kp.set({ "n", "x" }, "[0", "0", { desc = "[N/V] Move to the begin of line", sile
 kp.set({ "n", "x" }, "[e", "$", { desc = "[N/V] Move to the end of line", silent = true }) -- 跳至行尾
 kp.set({ "n", "x" }, "gb", "g0", { desc = "[N/V] Move to the begin of wrap line", silent = true }) -- 跳至行首
 kp.set({ "n", "x" }, "ge", "g$", { desc = "[N/V] Move to the end of wrap line", silent = true }) -- 跳至行首
-kp.set({ "n", "x" }, "U", "5k", { desc = "[N/V] Move to 5 Lines Above", silent = true }) -- 快速向上移动
-kp.set({ "n", "x" }, "D", "5j", { desc = "[N/V] Move to 5 Lines Below", silent = true }) -- 快速向下移动
+kp.set({ "n", "x" }, "U", "5kzz", { desc = "[N/V] Move to 5 Lines Above", silent = true }) -- 快速向上移动
+kp.set({ "n", "x" }, "D", "5jzz", { desc = "[N/V] Move to 5 Lines Below", silent = true }) -- 快速向下移动
 
 kp.set({ "n", "x" }, "<leader>vv", "<C-v>", { desc = "[N/V] Block Visual Mode", silent = true }) -- 块状选择
 

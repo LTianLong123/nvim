@@ -58,25 +58,25 @@ return {
 			local servers = {
 				["lua-language-server"] = {
 					settings = { Lua = { diagnostics = { globals = { "vim" } } } },
-				},
-				--ruff = {},
-				pyright = {},
-				-- basedpyright = {},
-				sqlls = {},
-				gopls = {},
-				["typescript-language-server"] = {},
-				["html-lsp"] = {},
-				["css-lsp"] = {},
-				clangd = {},
-				["bash-language-server"] = {},
-				taplo = {},
-				["json-lsp"] = {},
-				texlab = {},
-				["rust-analyzer"] = {},
-				["vue-language-server"] = {},
-				tinymist = {},
-				--qmlls = {},
-				--dcm = {},
+				}, -- lua
+				pyright = {}, -- python
+				["typescript-language-server"] = {}, -- web:ts/js
+				["html-lsp"] = {}, -- web:html
+				["css-lsp"] = {}, -- web:css
+				["vue-language-server"] = {}, -- web:vue
+				["bash-language-server"] = {}, -- sh/bash
+				taplo = {}, -- toml
+				["json-lsp"] = {}, -- json
+				clangd = {}, -- c/c++
+				-- ruff = {},  -- python
+				-- basedpyright = {},  -- python
+				-- qmlls = {},  -- qml
+				-- sqlls = {},  -- sql
+				-- ["rust-analyzer"] = {},  -- rust
+				-- gopls = {},  -- go
+				-- texlab = {},  -- latex
+				-- tinymist = {}, -- typst
+				-- dcm = {},  -- dart
 			}
 
 			for pkg_name, cfg in pairs(servers) do
@@ -670,7 +670,6 @@ return {
 				--markdown = { "prettier" },
 				c = { "clang-format" },
 				cpp = { "clang-format" },
-				--java = { "google-java-format" },
 				sql = { "sql-formatter" },
 				sh = { "shfmt" },
 				bash = { "shfmt" },
@@ -712,9 +711,6 @@ return {
 			"lua",
 		},
 		config = function()
-			-- 在 config 函数内添加：
-			--vim.env.PATH = "D:\\SOFTWARE\\Python3.13.3\\Scripts;" .. vim.env.PATH  -- 替换为你的 Python 路径
-
 			local registry = require("mason-registry")
 
 			local function install(name)
@@ -741,8 +737,7 @@ return {
 			install("shfmt") --shell
 			install("tex-fmt") --latex
 			install("taplo") --toml
-			--[[ install("rustfmt")  --rust ]]
-			install("typstyle")
+			install("typstyle") --typst
 
 			local null_ls = require("null-ls")
 			null_ls.setup({
