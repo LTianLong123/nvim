@@ -19,6 +19,7 @@ return {
 				"diff", --git diff
 				"gitignore", --git_ignore配置
 				"go", --go语言
+				"haskell", -- haskell language
 				"html", --html语言
 				"http", --http协议
 				"java", --java语言
