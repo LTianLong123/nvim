@@ -220,159 +220,96 @@ return {
 	{
 		-- 滚动条
 		"petertriho/nvim-scrollbar",
-		lazy = true,
+		lazy = false,
+		dependencies = {
+			{ "lewis6991/gitsigns.nvim", opts = {} },
+		},
 		opts = {
-			show = true,
-			show_in_active_only = false,
 			set_highlights = true,
-			folds = 1000, -- handle folds, set to number to disable folds if no. of lines in buffer exceeds this
-			max_lines = false, -- disables if no. of lines in buffer exceeds this
-			hide_if_all_visible = false, -- Hides everything if all lines are visible
-			throttle_ms = 100,
-			handle = {
-				text = " ",
-				blend = 30, -- Integer between 0 and 100. 0 for fully opaque and 100 to full transparent. Defaults to 30.
-				color = nil,
-				color_nr = nil, -- cterm
-				highlight = "CursorColumn",
-				hide_if_all_visible = true, -- Hides handle if all lines are visible
+			exclude = {
+				buftypes = { "terminal" },
+				filetypes = {
+					"dropbar_menu",
+					"dropbar_menu_fzf",
+					"noice",
+				},
+				unfocusable = true,
+				when = false,
 			},
-			marks = {
-				Cursor = {
-					-- text = "•█",
-					text = "█",
-					priority = 0,
-					gui = nil,
-					color = nil,
-					cterm = nil,
-					color_nr = nil, -- cterm
-					highlight = "Normal",
-				},
-				Search = {
-					-- text = { "-", "=" },
-					text = { "-" },
-					priority = 1,
-					gui = nil,
-					color = nil,
-					cterm = nil,
-					color_nr = nil, -- cterm
-					highlight = "Search",
-				},
-				Error = {
-					text = { "-", "=" },
-					priority = 2,
-					gui = nil,
-					color = "#ed8796",
-					cterm = nil,
-					color_nr = nil, -- cterm
-					highlight = "DiagnosticVirtualTextError",
-				},
-				Warn = {
-					text = { "-", "=" },
-					priority = 3,
-					gui = nil,
-					color = nil,
-					cterm = nil,
-					color_nr = nil, -- cterm
-					highlight = "DiagnosticVirtualTextWarn",
-				},
-				Info = {
-					text = { "-", "=" },
-					priority = 4,
-					gui = nil,
-					color = nil,
-					cterm = nil,
-					color_nr = nil, -- cterm
-					highlight = "DiagnosticVirtualTextInfo",
-				},
-				Hint = {
-					text = { "-", "=" },
-					priority = 5,
-					gui = nil,
-					color = nil,
-					cterm = nil,
-					color_nr = nil, -- cterm
-					highlight = "DiagnosticVirtualTextHint",
-				},
-				Misc = {
-					text = { "-", "=" },
-					priority = 6,
-					gui = nil,
-					color = nil,
-					cterm = nil,
-					color_nr = nil, -- cterm
-					highlight = "Normal",
-				},
-				GitAdd = {
-					-- text = "┃",
-					text = "+",
-					priority = 7,
-					gui = nil,
-					color = nil,
-					cterm = nil,
-					color_nr = nil, -- cterm
-					highlight = "GitSignsAdd",
-				},
-				GitChange = {
-					-- text = "┃",
-					text = "*",
-					priority = 7,
-					gui = nil,
-					color = nil,
-					cterm = nil,
-					color_nr = nil, -- cterm
-					highlight = "GitSignsChange",
-				},
-				GitDelete = {
-					-- text = "▁",
-					text = "~",
-					priority = 7,
-					gui = nil,
-					color = nil,
-					cterm = nil,
-					color_nr = nil, -- cterm
-					highlight = "GitSignsDelete",
-				},
-			},
-			excluded_buftypes = {
-				"terminal",
-			},
-			excluded_filetypes = {
-				"blink-cmp-menu",
-				"dropbar_menu",
-				"dropbar_menu_fzf",
-				"DressingInput",
-				"cmp_docs",
-				"cmp_menu",
-				"noice",
-				"prompt",
-				"TelescopePrompt",
-			},
-			autocmd = {
-				render = {
-					"BufWinEnter",
-					"TabEnter",
-					"TermEnter",
-					"WinEnter",
-					"CmdwinLeave",
-					"TextChanged",
-					"VimResized",
-					"WinScrolled",
-				},
-				clear = {
-					"BufWinLeave",
-					"TabLeave",
-					"TermLeave",
-					"WinLeave",
-				},
-			},
-			handlers = {
+			providers = {
 				cursor = true,
 				diagnostic = true,
-				gitsigns = true, -- Requires gitsigns
-				handle = true,
-				search = true, -- Requires hlslens
-				ale = false, -- Requires ALE
+				search = true,
+				marks = true,
+				gitsigns = true,
+				mini_diff = true,
+				signify = false,
+			},
+			marks = {
+				-- Cursor: •  ▁ ▂ ▃ ▄ ▅ ▆ ▇ █
+				Cursor = { text = { "▄" }, priority = 0, highlight = "Normal" },
+				Mark = { text = {}, priority = 1, highlight = "Special" },
+				Search = { text = { "-", "=" }, priority = 1, highlight = "Search" },
+				Error = { text = { "-", "=" }, priority = 2, highlight = "DiagnosticVirtualTextError" },
+				Warn = { text = { "-", "=" }, priority = 3, highlight = "DiagnosticVirtualTextWarn" },
+				Info = { text = { "-", "=" }, priority = 4, highlight = "DiagnosticVirtualTextInfo" },
+				Hint = { text = { "-", "=" }, priority = 5, highlight = "DiagnosticVirtualTextHint" },
+				Misc = { text = { "-", "=" }, priority = 6, highlight = "Normal" },
+				-- GitAdd: ┃ +
+				GitAdd = { text = { "+" }, priority = 7, highlight = "GitSignsAdd" },
+				-- GitChange: ┃ *
+				GitChange = { text = { "*" }, priority = 7, highlight = "GitSignsChange" },
+				-- GitDelete: ▁ ~
+				GitDelete = { text = { "~" }, priority = 7, highlight = "GitSignsDelete" },
+				MiniDiffAdd = { text = { "┃" }, priority = 7, highlight = "MiniDiffSignAdd" },
+				MiniDiffChange = { text = { "┃" }, priority = 7, highlight = "MiniDiffSignChange" },
+				MiniDiffDelete = { text = { "▁" }, priority = 7, highlight = "MiniDiffSignDelete" },
+			},
+			scrollbar = {
+				-- 1. Global options
+				enabled = true,
+				show = true,
+				visibility = "all", -- all or active
+				autohide = false, -- true or { delay_ms = 1000 }
+				max_lines = false,
+				floats = false, -- true or table: Floats
+				jump = {
+					labels = "asdfghjklqwertyuiopzxcvbnm",
+					offset = 0,
+				},
+				peek = {
+					labels = "asdfghjklqwertyuiopzxcvbnm",
+					offset = 0,
+				},
+				hover = false,
+				throttle_ms = 16,
+				-- events = {},  -- See Events
+
+				-- 2. Appearance options
+				-- preset: "vscode", "zed", *"intellij", !"minimal", !"review", !"search", "navigate", "gvim", "eclipse", "sublime", "emacs", "xcode", nil
+				preset = "intellij",
+				profiles = {
+					{
+						match = { filetypes = { "markdown", "text" } },
+						preset = "intellij",
+						mouse = true,
+					},
+				},
+				unit = "line", -- line or screenline
+				hide_on_cursor = true,
+				hide_if_all_visible = false,
+				mouse = false,
+			},
+			minimap = {
+				enabled = false,
+				-- preset: vscode, zed, minimal, overview, compact, blocks, sublime, xcode
+				preset = "zed",
+				-- encoding: braille, block
+				encoding = "braille",
+				-- scale: fit, fixed(equal to 1), [1...]
+				scale = "fit",
+				-- column_per_dot: [1...]
+				columns_per_dot = 4,
 			},
 		},
 		options = function(opts)
@@ -704,5 +641,16 @@ return {
 		keys = {
 			{ "<leader>o", "<Cmd>Outline<CR>", desc = "Toggle Outline" },
 		},
+	},
+	{
+		-- 背景透明
+		"xiyaowong/transparent.nvim",
+		lazy = false,
+		priority = 1000,
+		opts = {},
+		config = function(_, opts)
+			require("transparent").setup(opts)
+			vim.cmd("TransparentDisable")
+		end,
 	},
 }
