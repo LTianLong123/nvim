@@ -27,6 +27,7 @@ return {
 				"json", --json语言
 				--"latex", --latex语言
 				"lua", --lua语言
+				"make", --make language
 				"markdown", --markdown语言
 				"markdown_inline", -- markdown链接
 				"nim", -- nim language
