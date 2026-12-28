@@ -1,10 +1,14 @@
-# My Neovim Config on Fedora Linux
+# My Neovim Config on Linux
 
-本人在fedora系统上的neovim配置文件，仅用于本人保存和使用。
+本人在**Debian13**系统上的neovim配置文件，仅用于本人保存和使用。
+
+适配Neovim版本: **0.12.7**
 
 ## 文件结构
 
 - [init.lua](./init.lua): 加载根文件
+- colors/: 自定义颜色主题文件目录
+  * [personal-theme.lua](./colors/personal-theme.lua): 自定义颜色主题
 - lua/: 配置结构文件夹
   - core/: 核心配置文件夹
     - [autocmds.lua](./lua/core/autocmds.lua): 自定义命令

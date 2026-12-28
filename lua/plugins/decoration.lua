@@ -53,7 +53,6 @@ return {
 		},
 		config = function(_, opts)
 			require("gitsigns").setup(opts)
-			-- require("scrollbar.handlers.gitsigns").setup()
 		end,
 	},
 	{
@@ -558,7 +557,6 @@ return {
 			nearest_only = true,
 		},
 		config = function(_, opts)
-			require("scrollbar.handlers.search").setup(opts)
 			vim.api.nvim_set_hl(0, "HlSearchLens", { link = "CurSearch" })
 			vim.api.nvim_set_hl(0, "HlSearchLensNear", { fg = "#CBA6F7" })
 			require("hlslens").setup(opts)
