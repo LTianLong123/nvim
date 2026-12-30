@@ -10,7 +10,7 @@ if vim.g.neovide then
 	-- 没有空闲
 	vim.g.neovide_no_idle = true
 	-- 退出需要确认
-	vim.g.neovide_confirm_quit = false
+	vim.g.neovide_confirm_quit = true
 	-- 是否全屏
 	vim.g.neovide_fullscreem = false
 	-- 记住之前窗口大小
