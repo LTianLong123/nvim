@@ -2,7 +2,8 @@
 
 本人在**Debian13**系统上的neovim配置文件，仅用于本人保存和使用。
 
-适配Neovim版本: **0.12.7**
+本人使用的版本：**0.12.7**
+适配Neovim版本: **0.12.x**
 
 ## 文件结构
 
@@ -18,6 +19,7 @@
     - [keymaps-py.lua](./lua/core/keymaps-py.lua): python文件自定义快捷键
     - [keymaps.lua](./lua/core/keymaps.lua): 全局快捷键
     - [options.lua](./lua/core/options.lua): 全局配置
+    - [neovide-conf.lua](./lua/core/neovide-conf.lua): neovide配置（neovim图形化界面）
   - config/: 插件管理器文件夹
     - [plug-setup.lua](./lua/config/plug-setup.lua): lazy.nvim插件管理器配置
   - plugins/: 插件配置

@@ -4,10 +4,12 @@ return {
 		"nvim-treesitter/nvim-treesitter",
 		event = "VeryLazy",
 		build = ":TSUpdate",
-		main = "nvim-treesitter.configs",
-		branch = "master",
-		opts = {
-			ensure_installed = {
+		branch = "main",
+		config = function()
+			require("nvim-treesitter").setup({
+				install_dir = vim.fn.stdpath("data") .. "/site",
+			})
+			require("nvim-treesitter").install({
 				"bash", --bash终端
 				"c", --c语言
 				"c_sharp", --c#语言
@@ -25,7 +27,7 @@ return {
 				"java", --java语言
 				"javascript", --js语言
 				"json", --json语言
-				--"latex", --latex语言
+				"latex", --latex语言
 				"lua", --lua语言
 				"make", --make language
 				"markdown", --markdown语言
@@ -44,12 +46,8 @@ return {
 				"vimdoc", --vimdoc文本
 				"vue", --vue框架
 				"yaml", --yaml语言
-			},
-			rainbow = { enable = true },
-			highlight = { enable = true },
-			indent = { enable = false },
-		},
-		opts_extend = { "ensure_installed" },
+			})
+		end,
 	},
 	{
 		-- treesitter应用
