@@ -431,6 +431,7 @@ return {
 	},
 	{
 		"brenoprata10/nvim-highlight-colors",
+		event = "VeryLazy",
 		opts = {
 			render = "background",
 			enable_hex = true,
@@ -544,13 +545,13 @@ return {
 	{
 		-- 彩虹括号
 		"HiPhish/rainbow-delimiters.nvim",
-		enabled = false,
+		-- enabled = false,
 		config = function()
 			vim.g.rainbow_delimiters = {
 				strategy = {
 					[""] = "rainbow-delimiters.strategy.global",
 					commonlisp = "rainbow-delimiters.strategy.local",
-					vim = "rainbow-delimiters.strategy.local",
+					-- vim = "rainbow-delimiters.strategy.local",
 					-- Use local for HTML
 					html = "rainbow-delimiters.strategy.local",
 					-- Pick the strategy for LaTeX dynamically based on the buffer size
@@ -569,7 +570,7 @@ return {
 				query = {
 					[""] = "rainbow-delimiters",
 					python = "rainbow-delimiters",
-					lua = "rainbow-blocks",
+					-- lua = "rainbow-blocks",
 					c = "rainbow-delimiters",
 					bash = "rainbow-delimiters",
 					sh = "rainbow-delimiters",
@@ -584,7 +585,7 @@ return {
 				priority = {
 					[""] = 100,
 					python = 200,
-					lua = 210,
+					-- lua = 210,
 					c = 220,
 					bash = 200,
 					sh = 200,
@@ -599,7 +600,7 @@ return {
 					"RainbowDelimiterViolet",
 					"RainbowDelimiterCyan",
 				},
-				blacklist = { "markdown" },
+				blacklist = { "markdown", "lua" },
 			}
 		end,
 	},
