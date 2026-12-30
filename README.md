@@ -5,6 +5,8 @@
 本人使用的版本：**0.12.7**
 适配Neovim版本: **0.12.x**
 
+> **Bug ready to fix：由于treesitter解析与rainbow-delimiters插件解析存在冲突，暂时禁用彩虹括号插件，直到该插件修复漏洞.**
+
 ## 文件结构
 
 - [init.lua](./init.lua): 加载根文件
