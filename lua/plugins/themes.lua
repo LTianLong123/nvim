@@ -86,6 +86,7 @@ return {
 					Delimiter = { fg = colors.sapphire },
 				}
 			end,
+			auto_integrations = false,
 			default_integrations = true,
 			integrations = {
 				cmp = true,
@@ -183,7 +184,7 @@ return {
 	{
 		-- eldritch theme
 		"eldritch-theme/eldritch.nvim",
-		-- lazy = true
+		lazy = true,
 		priority = 1000,
 		opts = {
 			transparent = true,
