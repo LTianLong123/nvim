@@ -155,7 +155,8 @@ return {
 		"jake-stewart/multicursor.nvim",
 		branch = "1.0",
 		lazy = true,
-		event = "BufReadPost",
+		-- event = "BufReadPost",
+		event = "VeryLazy",
 		config = function()
 			local mc = require("multicursor-nvim")
 			mc.setup()
