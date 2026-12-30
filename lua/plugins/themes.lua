@@ -185,7 +185,7 @@ return {
 		-- eldritch theme
 		"eldritch-theme/eldritch.nvim",
 		lazy = true,
-		priority = 1000,
+		-- priority = 1000,
 		opts = {
 			transparent = true,
 			terminal_colors = true,
