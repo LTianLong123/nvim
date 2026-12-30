@@ -13,6 +13,8 @@ require("core.folder")
 require("core.autocmds")
 -- 浮动终端
 require("core.floaterm")
+-- neovide
+require("core.neovide-conf")
 
 --- config文件
 -- lazy.nvim插件管理器配置
