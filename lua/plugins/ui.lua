@@ -220,7 +220,8 @@ return {
 	{
 		-- 滚动条
 		"petertriho/nvim-scrollbar",
-		lazy = false,
+		-- lazy = false,
+		event = "VeryLazy",
 		dependencies = {
 			{ "lewis6991/gitsigns.nvim", opts = {} },
 		},
