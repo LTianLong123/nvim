@@ -11,7 +11,7 @@
 
 - [init.lua](./init.lua): 加载根文件
 - colors/: 自定义颜色主题文件目录
-  * [personal-theme.lua](./colors/personal-theme.lua): 自定义颜色主题
+  - [personal-theme.lua](./colors/personal-theme.lua): 自定义颜色主题
 - lua/: 配置结构文件夹
   - core/: 核心配置文件夹
     - [autocmds.lua](./lua/core/autocmds.lua): 自定义命令
