@@ -26,17 +26,21 @@ return {
 				"http", --http协议
 				"java", --java语言
 				"javascript", --js语言
+				"jsdoc", --jsdoc
 				"json", --json语言
 				"latex", --latex语言
 				"lua", --lua语言
+				"luadoc", --luadoc
+				"luap", --luap
 				"make", --make language
 				"markdown", --markdown语言
 				"markdown_inline", -- markdown链接
 				"nim", -- nim language
 				"python", --python语言
 				"r", --r语言
+				"regex", --regex
 				"rust", --rust语言
-				"scss",
+				"scss", --scss
 				"sql", --sql语言
 				"toml", --toml语言
 				"tsx", --tsx模板
@@ -45,6 +49,7 @@ return {
 				"vim", --vimscript语言
 				"vimdoc", --vimdoc文本
 				"vue", --vue框架
+				"xml", --xml file
 				"yaml", --yaml语言
 			})
 		end,

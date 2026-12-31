@@ -100,7 +100,7 @@ opt.sidescrolloff = 8
 
 -- 浮动窗口边框样式: 格式 "none"/"single"/"double"/"rounded"/"solid"/"shadow"
 -- 默认 "none"(Neovim 0.11+)
-opt.winborder = "rounded"
+opt.winborder = "single"
 
 -- 补全弹出菜单边框样式: 格式 同 winborder 可选值 | 默认 ""(Neovim 0.12+)
 opt.pumborder = "rounded"
