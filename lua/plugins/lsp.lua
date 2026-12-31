@@ -667,7 +667,7 @@ return {
 				-- css = { "prettierd", "prettier", stop_after_first = true },
 				json = { "prettierd", "prettier", stop_after_first = true },
 				jsonc = { "prettier" }, -- 针对 .jsonc 文件
-				--markdown = { "prettier" },
+				markdown = { "prettier" },
 				c = { "clang-format" },
 				cpp = { "clang-format" },
 				sql = { "sql-formatter" },
@@ -703,7 +703,7 @@ return {
 		-- lazy = true,
 		-- event = "VeryLazy",
 		ft = {
-			"markdown",
+			-- "markdown",
 			"jsonc",
 			"html",
 			"css",
