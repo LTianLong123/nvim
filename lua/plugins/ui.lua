@@ -230,9 +230,15 @@ return {
 			exclude = {
 				buftypes = { "terminal" },
 				filetypes = {
+					"blink-cmp-menu",
 					"dropbar_menu",
 					"dropbar_menu_fzf",
+					"DressingInput",
+					"cmp_docs",
+					"cmp_menu",
 					"noice",
+					"prompt",
+					"TelescopePrompt",
 				},
 				unfocusable = true,
 				when = false,
@@ -243,8 +249,9 @@ return {
 				search = true,
 				marks = true,
 				gitsigns = true,
-				mini_diff = true,
+				mini_diff = false,
 				signify = false,
+				-- treesitter = true, -- minimap only
 			},
 			marks = {
 				-- Cursor: •  ▁ ▂ ▃ ▄ ▅ ▆ ▇ █
@@ -285,6 +292,28 @@ return {
 				hover = false,
 				throttle_ms = 16,
 				-- events = {},  -- See Events
+				events = {
+					"BufEnter",
+					"BufWinEnter",
+					"WinEnter",
+					"TabEnter",
+					"TermEnter",
+					"CmdwinLeave",
+					"CursorMoved",
+					"CursorMovedI",
+					"TextChanged",
+					"TextChangedI",
+					"TextChangedP",
+					"TextChangedT",
+					"WinScrolled",
+					"WinResized",
+					"VimResized",
+					"OptionSet",
+					"ColorScheme",
+					"WinClosed",
+					"BufWipeout",
+					"TabClosed",
+				},
 
 				-- 2. Appearance options
 				-- preset: "vscode", "zed", *"intellij", !"minimal", !"review", !"search", "navigate", "gvim", "eclipse", "sublime", "emacs", "xcode", nil
