@@ -65,7 +65,7 @@ return {
 				["css-lsp"] = {}, -- web:css
 				["vue-language-server"] = {}, -- web:vue
 				["bash-language-server"] = {}, -- sh/bash
-				taplo = {}, -- toml
+				tombi = {}, -- toml
 				["json-lsp"] = {}, -- json
 				clangd = {}, -- c/c++
 				-- ruff = {},  -- python
@@ -533,6 +533,12 @@ return {
 				filetypes = { "haskell", "lhaskell", "cabal" },
 				cmd = { "haskell-language-server-wrapper", "--lsp" },
 			})
+
+			vim.lsp.enable("tombi", {
+				cmd = { "tombi", "lsp" },
+				filetypes = { "toml" },
+				root_markers = { "tombi.toml", "pyproject.toml", ".git" },
+			})
 		end,
 	},
 	{
@@ -736,7 +742,7 @@ return {
 			install("beautysh") --bash
 			install("shfmt") --shell
 			install("tex-fmt") --latex
-			install("taplo") --toml
+			install("tombi") --toml
 			install("typstyle") --typst
 
 			local null_ls = require("null-ls")
